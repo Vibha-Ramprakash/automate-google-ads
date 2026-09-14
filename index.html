@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a five-layer Google Ads AI workspace with the official Google Ads MCP, PPC skills, business context and human-approved changes.">
+  <title>Automate Google Ads · Full Setup Guide</title>
+  <style>
+    :root { --cream:#f3ebe0; --paper:#fffaf3; --paper2:#f8f0e7; --ink:#28181e; --muted:#765f67; --berry:#963c5a; --berry2:#5a2437; --rose:#f2dce3; --sage:#dce9dd; --green:#315d44; --yellow:#f2ce73; --line:#dccfc8; --shadow:0 18px 45px rgba(48,30,35,.10); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Avenir, "DM Sans", Arial, sans-serif; }
+    a { color:inherit; }
+    button { font:inherit; }
+    .nav { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:18px; padding:14px max(20px, calc((100vw - 1180px)/2)); background:rgba(243,235,224,.93); backdrop-filter:blur(15px); border-bottom:1px solid rgba(119,83,94,.16); }
+    .brand { font-family:Menlo, monospace; font-size:11px; font-weight:900; letter-spacing:.12em; color:var(--berry); text-transform:uppercase; text-decoration:none; }
+    .nav-links { display:flex; gap:18px; align-items:center; color:var(--muted); font-size:12px; font-weight:800; }
+    .nav-links a { text-decoration:none; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:14px; border:1px solid var(--berry); background:var(--berry); color:#fff; font-weight:900; text-decoration:none; cursor:pointer; }
+    .button.secondary { background:transparent; color:var(--berry2); border-color:#b995a2; }
+    .button.yellow { background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
+    .wrap { width:min(1180px, calc(100% - 32px)); margin:0 auto; }
+    .hero { display:grid; grid-template-columns:1.12fr .88fr; gap:16px; padding:52px 0 18px; }
+    .hero-main, .hero-side, .panel { border:1px solid var(--line); border-radius:27px; background:var(--paper); box-shadow:var(--shadow); }
+    .hero-main { position:relative; overflow:hidden; min-height:515px; padding:48px; }
+    .hero-main::after { content:""; position:absolute; width:330px; height:330px; right:-130px; top:-120px; border:55px solid rgba(150,60,90,.06); border-radius:50%; }
+    .eyebrow { position:relative; z-index:1; color:var(--berry); font:900 11px/1 Menlo, monospace; letter-spacing:.14em; text-transform:uppercase; }
+    h1,h2,h3 { font-family:Georgia, "Times New Roman", serif; font-weight:500; }
+    h1 { position:relative; z-index:1; max-width:720px; margin:22px 0 18px; font-size:clamp(54px, 7vw, 92px); line-height:.91; letter-spacing:-.045em; }
+    h1 span { color:var(--berry); }
+    .lede { position:relative; z-index:1; max-width:690px; color:var(--muted); font-size:18px; line-height:1.55; }
+    .hero-actions { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .receipt { position:relative; z-index:1; margin-top:28px; padding:13px 15px; border-radius:13px; background:var(--paper2); color:var(--muted); font:800 10px/1.5 Menlo, monospace; }
+    .hero-side { display:flex; flex-direction:column; justify-content:space-between; padding:32px; background:var(--ink); color:#fff8f0; }
+    .hero-side .eyebrow { color:#dda6b7; }
+    .hero-side h2 { margin:22px 0 10px; font-size:38px; line-height:1.05; }
+    .hero-side p { color:#d5c2c8; line-height:1.55; }
+    .stat-stack { display:grid; gap:10px; margin-top:28px; }
+    .stat { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:17px; border:1px solid #5a3845; border-radius:15px; background:#321f27; }
+    .stat strong { color:var(--yellow); font:900 28px/1 Menlo, monospace; }
+    .stat span { color:#dbcbd0; font-size:11px; font-weight:800; text-align:right; }
+    section { padding:54px 0 6px; scroll-margin-top:82px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:20px; }
+    .section-head h2 { max-width:780px; margin:12px 0 0; font-size:clamp(38px, 5vw, 62px); line-height:.98; letter-spacing:-.035em; }
+    .section-head p { max-width:510px; margin:0; color:var(--muted); line-height:1.55; }
+    .layers { display:grid; gap:10px; }
+    .layer { display:grid; grid-template-columns:64px 1.1fr 1.5fr .9fr; gap:16px; align-items:center; padding:18px 20px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+    .layer-num { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:var(--rose); color:var(--berry); font:900 13px/1 Menlo, monospace; }
+    .layer strong { display:block; font-size:15px; }
+    .layer small { display:block; margin-top:5px; color:var(--muted); line-height:1.35; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .chip { padding:7px 9px; border:1px solid #d8bdc6; border-radius:999px; background:#f5e6eb; color:#723348; font:800 8px/1.2 Menlo, monospace; }
+    .output { color:var(--green); font:800 10px/1.4 Menlo, monospace; }
+    .safety-wrap { margin-top:10px; padding:18px 20px; border-radius:18px; background:var(--ink); color:#fff; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .safety-wrap span { color:#d9c6cc; font-size:12px; }
+    .safety-wrap strong { color:var(--yellow); }
+    .setup-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:14px; }
+    .panel { padding:27px; }
+    .panel h3 { margin:0 0 9px; font-size:30px; }
+    .panel p { color:var(--muted); line-height:1.55; }
+    .checklist { display:grid; gap:9px; margin-top:20px; }
+    .check { display:grid; grid-template-columns:31px 1fr; gap:11px; align-items:start; padding:12px; border-radius:13px; background:var(--paper2); }
+    .check b { width:29px; height:29px; display:grid; place-items:center; border-radius:9px; background:var(--berry2); color:#fff; font:900 9px/1 Menlo, monospace; }
+    .check strong { display:block; font-size:12px; }
+    .check span { display:block; margin-top:4px; color:var(--muted); font-size:10px; line-height:1.4; }
+    .tabs { display:flex; gap:7px; margin:16px 0 12px; }
+    .tab { border:1px solid var(--line); border-radius:999px; background:var(--paper2); padding:9px 13px; color:var(--muted); font-size:10px; font-weight:900; cursor:pointer; }
+    .tab.active { background:var(--berry); border-color:var(--berry); color:#fff; }
+    .client-block { display:none; }
+    .client-block.active { display:block; }
+    pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:14px; background:#211319; color:#f8eee7; padding:17px; font:10px/1.55 Menlo, monospace; }
+    .note { margin-top:13px; padding:13px; border:1px solid #dfc886; border-radius:13px; background:#faedc7; color:#6c5320; font-size:10px; line-height:1.5; }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .skill-card { padding:18px; border:1px solid var(--line); border-radius:17px; background:var(--paper); }
+    .skill-card .step { display:inline-flex; padding:6px 8px; border-radius:8px; background:var(--berry2); color:#fff; font:900 8px/1 Menlo, monospace; }
+    .skill-card h3 { margin:14px 0 8px; font-size:22px; }
+    .skill-card p { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .skill-card ul { margin:13px 0 0; padding-left:17px; color:var(--muted); font-size:10px; line-height:1.55; }
+    .prompt-list { display:grid; gap:12px; }
+    details.prompt { border:1px solid var(--line); border-radius:18px; background:var(--paper); overflow:hidden; }
+    details.prompt[open] { box-shadow:var(--shadow); }
+    details.prompt summary { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:19px 21px; cursor:pointer; list-style:none; font-weight:900; }
+    details.prompt summary::-webkit-details-marker { display:none; }
+    details.prompt summary span { color:var(--berry); font:900 9px/1 Menlo, monospace; }
+    .prompt-body { padding:0 20px 20px; }
+    .prompt-body .copy { float:right; margin:0 0 8px 8px; border:0; border-radius:9px; background:var(--yellow); color:var(--ink); padding:8px 11px; font-size:9px; font-weight:900; cursor:pointer; }
+    .dark { margin-top:54px; padding:42px; border-radius:28px; background:var(--ink); color:#fff8f0; }
+    .dark h2 { margin:13px 0 13px; max-width:820px; font-size:52px; line-height:.98; }
+    .dark p { color:#d7c4ca; max-width:830px; line-height:1.6; }
+    .safety-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:24px; }
+    .safety-card { padding:17px; border:1px solid #573744; border-radius:15px; background:#321f27; }
+    .safety-card strong { color:var(--yellow); }
+    .safety-card span { display:block; margin-top:8px; color:#d7c5ca; font-size:10px; line-height:1.5; }
+    footer { padding:40px 0 60px; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .toast { position:fixed; left:50%; bottom:22px; z-index:50; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 16px; border-radius:12px; background:var(--ink); color:#fff; font-size:11px; font-weight:800; transition:.2s ease; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:900px){ .hero,.setup-grid{grid-template-columns:1fr}.layer{grid-template-columns:52px 1fr}.layer .chips,.layer .output{grid-column:2}.skill-grid,.safety-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.nav-links a:not(.button){display:none} }
+    @media(max-width:620px){ .wrap{width:min(100% - 20px,1180px)}.hero{padding-top:18px}.hero-main{padding:28px 22px;min-height:0}.hero-side,.panel,.dark{padding:22px}.hero-main h1{font-size:55px}.hero-main .lede{font-size:15px}.layer{padding:15px}.dark h2{font-size:38px}.nav{padding:10px}.button{min-height:44px;padding:0 14px;font-size:11px} }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#top">@vibha.in.progress · ADS</a>
+    <div class="nav-links"><a href="#architecture">Architecture</a><a href="#setup">Setup</a><a href="#prompts">Prompts</a><a class="button" href="app/command-center.html">Open Command Center</a></div>
+  </nav>
+  <main class="wrap" id="top">
+    <div class="hero">
+      <article class="hero-main">
+        <div class="eyebrow">The full guide · free repository</div>
+        <h1>Let AI run your Google Ads <span>decision system.</span></h1>
+        <p class="lede">Connect account evidence through the official Google Ads MCP, add business context, apply 12 PPC skills, and keep every change behind a human approval gate.</p>
+        <div class="hero-actions"><a class="button" href="#setup">Start the setup</a><a class="button secondary" href="app/command-center.html">Try the Command Center</a><a class="button secondary" href="https://github.com/Vibha-Ramprakash/automate-google-ads">View GitHub repo</a></div>
+        <div class="receipt">READ-ONLY FIRST · SOURCE RECEIPTS · BUSINESS OUTCOMES · HUMAN-APPROVED CHANGES</div>
+      </article>
+      <aside class="hero-side">
+        <div><div class="eyebrow">What is inside</div><h2>A working package, not a prompt dump.</h2><p>Clone it into Claude Code or Codex. The right skill folders, workspace templates, client instructions and safety rules are already in place.</p></div>
+        <div class="stat-stack"><div class="stat"><strong>5</strong><span>decision layers</span></div><div class="stat"><strong>12</strong><span>bundled PPC skills</span></div><div class="stat"><strong>1</strong><span>mandatory approval gate</span></div></div>
+      </aside>
+    </div>
+
+    <section id="architecture">
+      <div class="section-head"><div><div class="eyebrow">The architecture</div><h2>MCP brings data. Skills bring method. Context makes it yours.</h2></div><p>The system separates account facts from business judgment. Every layer produces an inspectable output for the next one.</p></div>
+      <div class="layers">
+        <div class="layer"><span class="layer-num">01</span><div><strong>Context &amp; Memory</strong><small>Goals, economics, landing pages, rules, CRM stages and prior decisions.</small></div><div class="chips"><span class="chip">INVESTIGATION METHODOLOGY</span><span class="chip">BUSINESS CONTEXT</span></div><span class="output">Saved context</span></div>
+        <div class="layer"><span class="layer-num">02</span><div><strong>Account Review</strong><small>Campaign structure, spend, conversion actions, GAQL evidence and recent changes.</small></div><div class="chips"><span class="chip">ACCOUNT DIAGNOSTIC</span><span class="chip">GAQL PATTERNS</span><span class="chip">CHANGE HISTORY</span></div><span class="output">Evidence-backed findings</span></div>
+        <div class="layer"><span class="layer-num">03</span><div><strong>Search Terms &amp; Ads</strong><small>Intent classification, consensus negatives and website-verified claims.</small></div><div class="chips"><span class="chip">SQR PIPELINE</span><span class="chip">AD COPY VERIFICATION</span></div><span class="output">Review-ready drafts</span></div>
+        <div class="layer"><span class="layer-num">04</span><div><strong>Tracking &amp; Profit</strong><small>Ads, GA4, forms, CRM stages, completed outcomes and contribution profit.</small></div><div class="chips"><span class="chip">CONVERSION HEALTH</span><span class="chip">GA4 CROSS ANALYSIS</span><span class="chip">LEAD QUALITY</span></div><span class="output">Profit diagnosis</span></div>
+        <div class="layer"><span class="layer-num">05</span><div><strong>Current State</strong><small>A ranked weekly brief and a durable record of what humans decided.</small></div><div class="chips"><span class="chip">PORTFOLIO HEALTH</span><span class="chip">CLIENT COMMUNICATION</span><span class="chip">DECISION LOG</span></div><span class="output">Prioritized action queue</span></div>
+      </div>
+      <div class="safety-wrap"><div><strong>MUTATION SAFETY</strong><br><span>Wraps all five layers with preview, approval, receipt, acceptance test and rollback.</span></div><span>Default state: READ-ONLY</span></div>
+    </section>
+
+    <section id="setup">
+      <div class="section-head"><div><div class="eyebrow">Setup</div><h2>From empty folder to a read-only account review.</h2></div><p>Complete the first four steps before you ask for recommendations. Add GA4, CRM and profit sources only after the account connection works.</p></div>
+      <div class="setup-grid">
+        <article class="panel"><h3>Your setup order</h3><p>Use the same sequence for Claude Code and Codex.</p><div class="checklist">
+          <div class="check"><b>01</b><div><strong>Clone the repository</strong><span>The umbrella skill, 12 sub-skills, templates and prompts arrive together.</span></div></div>
+          <div class="check"><b>02</b><div><strong>Complete business context</strong><span>Fill the goals, economics, account rules, data sources and prior decisions.</span></div></div>
+          <div class="check"><b>03</b><div><strong>Prepare Google Cloud</strong><span>Enable Google Ads API, obtain the required developer-token access and create Application Default Credentials.</span></div></div>
+          <div class="check"><b>04</b><div><strong>Connect the official MCP</strong><span>Keep it to Google's published read tools and verify accessible customer IDs.</span></div></div>
+          <div class="check"><b>05</b><div><strong>Run the baseline</strong><span>Use Prompt 4 for the 42-point inspection and recent-change review.</span></div></div>
+          <div class="check"><b>06</b><div><strong>Add outcome sources</strong><span>Document GA4, form, CRM and profit join keys before comparing lead quality.</span></div></div>
+        </div></article>
+        <article class="panel"><div class="eyebrow">Client configuration</div><h3>Choose your AI tool</h3><div class="tabs"><button class="tab active" data-tab="codex">Codex</button><button class="tab" data-tab="claude">Claude Code</button></div>
+          <div class="client-block active" id="codex"><p>Open the cloned repository in Codex. Repository skills are already placed under <code>.agents/skills</code>. Add the MCP block from <code>mcp/codex-config.example.toml</code> to a trusted project configuration.</p><pre>git clone https://github.com/Vibha-Ramprakash/automate-google-ads.git
+cd automate-google-ads
+codex</pre><div class="note">Codex can use a project-scoped <code>.codex/config.toml</code>. Keep secret values in environment variables or a secret manager, not in Git.</div></div>
+          <div class="client-block" id="claude"><p>Open the cloned repository in Claude Code. The same skills are included under <code>.claude/skills</code>. Use <code>mcp/claude-code.example.json</code> as the MCP configuration template.</p><pre>git clone https://github.com/Vibha-Ramprakash/automate-google-ads.git
+cd automate-google-ads
+claude</pre><div class="note">Replace placeholders locally. Never paste the developer token or OAuth secrets into chat or commit them to the repository.</div></div>
+          <p><a href="https://github.com/googleads/google-ads-mcp"><strong>Official Google Ads MCP source</strong></a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><div><div class="eyebrow">Skill package</div><h2>The playbooks behind every screen.</h2></div><p>The public PPC folders are bundled at a fixed source snapshot. Scripts and reference files are included, not just the top-level instructions.</p></div>
+      <div class="skill-grid">
+        <article class="skill-card"><span class="step">LAYER 1</span><h3>Context</h3><p>Business judgment enters before account diagnosis.</p><ul><li>Google Ads Command Center</li><li>Investigation Methodology</li><li>Business Context workspace</li></ul></article>
+        <article class="skill-card"><span class="step">LAYER 2</span><h3>Account review</h3><p>Read-only evidence finds what changed and where money is leaking.</p><ul><li>Account Diagnostic</li><li>GAQL Query Patterns</li><li>Change History Checker</li></ul></article>
+        <article class="skill-card"><span class="step">LAYER 3</span><h3>Search &amp; ads</h3><p>Consensus classification and verified website claims.</p><ul><li>SQR Pipeline</li><li>Ad Copy Verification Standard</li></ul></article>
+        <article class="skill-card"><span class="step">LAYER 4</span><h3>Tracking &amp; profit</h3><p>Platform conversions are reconciled with business outcomes.</p><ul><li>Conversion Tracking Health</li><li>GA4 Cross Analysis</li><li>GA4 Lead Quality Investigation</li></ul></article>
+        <article class="skill-card"><span class="step">LAYER 5</span><h3>Current state</h3><p>Findings become a prioritized, source-attributed weekly brief.</p><ul><li>Portfolio Health Prioritization</li><li>Client Communication Standards</li><li>Decision Log</li></ul></article>
+        <article class="skill-card"><span class="step">WRAPPER</span><h3>Mutation safety</h3><p>No live write without exact scope and fresh human approval.</p><ul><li>Dry-run preview</li><li>Approval gate</li><li>Readback and rollback</li></ul></article>
+      </div>
+      <p style="margin-top:18px"><a class="button secondary" href="SKILL-MAP.md">Open the full skill map</a></p>
+    </section>
+
+    <section id="prompts">
+      <div class="section-head"><div><div class="eyebrow">Copy-paste prompts</div><h2>Nine prompts to set up and run the system.</h2></div><p>Open a card, replace the bracketed fields and copy it. Credentials never belong inside a prompt.</p></div>
+      <div class="prompt-list">
+        <details class="prompt" open><summary>Prompt 1: Create client workspace <span>START HERE</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Set up this repository as a Google Ads decision workspace for [BUSINESS NAME].
+
+First read AGENTS.md or CLAUDE.md and the google-ads-command-center umbrella skill. Then interview me to complete workspace/business-context.md. Gather the business goal, monthly budget, target cost per qualified lead, average contribution profit, protected campaigns, budget limits, approved ad claims with source URLs, excluded locations, CRM stages, join keys, seasonality, and prior decisions that must not be reversed.
+
+Ask only for business facts. Do not ask me to paste credentials into chat. Do not connect accounts or recommend changes yet. Save the completed context locally, list any missing fields, and wait for my approval before continuing.</pre></div></details>
+        <details class="prompt"><summary>Prompt 2: Connect the Google Ads MCP <span>READ-ONLY</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Help me connect the official googleads/google-ads-mcp server to this client in read-only mode.
+
+Verify that pipx is available, that the Google Ads API is enabled in my Google Cloud project, and that Application Default Credentials include the adwords and cloud-platform scopes. Use the example in the mcp folder for this client. Tell me where to set GOOGLE_APPLICATION_CREDENTIALS, GOOGLE_PROJECT_ID, GOOGLE_ADS_DEVELOPER_TOKEN, and GOOGLE_ADS_LOGIN_CUSTOMER_ID if a manager account is involved.
+
+Do not ask me to paste secret values into chat. Do not write secrets into the repository. After configuration, restart the client, list the available MCP tools, call list_accessible_customers, report the accessible customer IDs, and stop. Do not run account queries or mutations yet.</pre></div></details>
+        <details class="prompt"><summary>Prompt 3: Verify the skill package <span>12 SKILLS</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Inspect the local Google Ads skill package in this repository.
+
+Confirm that the google-ads-command-center umbrella skill and these 12 sub-skills are available: investigation-methodology, account-diagnostic, gaql-query-patterns, change-history-checker, sqr-pipeline, ad-copy-verification-standard, conversion-tracking-health, ga4-cross-analysis, ga4-lead-quality-investigation, portfolio-health-prioritization, client-communication-standards, and mutation-safety.
+
+Return a five-layer skill map, flag missing files or script prerequisites, and confirm that the default operating mode is read-only. Do not install packages or change the account without asking first.</pre></div></details>
+        <details class="prompt"><summary>Prompt 4: Run baseline account diagnostic <span>42 CHECKS</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Run a read-only baseline review for Google Ads customer ID [CUSTOMER ID] over [DATE RANGE].
+
+Read workspace/business-context.md first. Load google-ads-command-center, investigation-methodology, account-diagnostic, gaql-query-patterns, and change-history-checker. Use the official MCP to retrieve the evidence required for the 42-point diagnostic. Inspect recent changes before explaining performance.
+
+Return the date range, data freshness, queries used, GREEN/YELLOW/RED checks, estimated waste, confirmed findings, open hypotheses, and the five highest-priority investigations. Include source receipts. Do not create or execute mutations.</pre></div></details>
+        <details class="prompt"><summary>Prompt 5: Review search terms and ad claims <span>VERIFY</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Review search terms and ad claims for Google Ads customer ID [CUSTOMER ID] over the last [30] complete days.
+
+Load sqr-pipeline and ad-copy-verification-standard. Pull search terms with a GAQL source receipt. Classify each term in three independent passes as high intent, low intent, informational, or off-brand. Only place terms with three-run consensus into a human review table. Check geographic conflicts before recommending a negative.
+
+For every ad claim, retrieve the relevant landing page and quote the exact supporting sentence with its URL. If the website does not support the claim, mark it blocked and leave replacement fields empty until verified copy exists.
+
+Return review tables only. Do not upload negatives or edit ads.</pre></div></details>
+        <details class="prompt"><summary>Prompt 6: Investigate tracking and profit <span>OUTCOMES</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Investigate tracking and business outcomes for Google Ads customer ID [CUSTOMER ID] over [DATE RANGE].
+
+Load conversion-tracking-health, ga4-cross-analysis, and ga4-lead-quality-investigation. Read the business goal and economics from workspace/business-context.md. Audit conversion actions first. Then compare Google Ads clicks and conversions with GA4 sessions and events, form submissions, CRM qualified stages, completed sales or jobs, revenue, and contribution profit.
+
+Document the source, freshness, join key, matched rows, and unmatched rows for every dataset. Compare campaign types using qualified rate and contribution profit, not platform CPA alone. Separate confirmed findings from hypotheses and missing data. Return prioritized recommendations with acceptance tests. Do not change tracking or campaigns.</pre></div></details>
+        <details class="prompt"><summary>Prompt 7: Build the current-state brief <span>WEEKLY</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Build the weekly Google Ads current-state brief for [BUSINESS NAME].
+
+Load portfolio-health-prioritization and client-communication-standards. Use only evidence already gathered in this workspace. Rank the work by profit risk, confidence, urgency, and reversibility. Structure the brief as Background, Analysis, and Conclusions. Include what was checked, what changed, what is confirmed, what remains uncertain, and the top five actions with owners and review dates.
+
+Append material decisions to workspace/decision-log.md. Do not claim that any recommendation was applied unless a mutation receipt exists.</pre></div></details>
+        <details class="prompt"><summary>Prompt 8: Stage a change safely <span>NO EXECUTION</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Stage, but do not execute, the following proposed Google Ads change: [CHANGE].
+
+Load mutation-safety. Resolve the exact customer and entity IDs. Produce a dry-run preview with the current value, proposed value, entity count, evidence, risk, expected effect, acceptance test, monitoring window, and exact rollback. State which write-capable tool or script would be used.
+
+Stop after the preview and wait for my fresh approval. Do not invent or reuse an approval phrase. Do not execute a broader scope than the preview.</pre></div></details>
+        <details class="prompt"><summary>Prompt 9: Create a weekly read-only check <span>RECURRING</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Create a recurring read-only Google Ads review every Monday at 09:00 in [TIMEZONE].
+
+Each run should read the saved business context, confirm data freshness, run the account diagnostic, inspect recent changes, review search-term waste, audit conversion health, compare qualified-lead and profit outcomes when those sources are available, and update the current-state brief.
+
+Stay quiet when nothing material changed. Notify me only for a new high-risk finding, stale or failed data, a decision that needs human review, or a completed brief. Never execute Google Ads mutations from the recurring task.</pre></div></details>
+      </div>
+    </section>
+
+    <section class="dark" id="safety">
+      <div class="eyebrow">The non-negotiable wrapper</div><h2>Recommendations are drafts until a human approves the exact change.</h2><p>Google's official MCP currently supplies read/search tools. Real writes require a separate approved script or connector. This repository keeps retrieval, recommendation, approval and execution as distinct states.</p>
+      <div class="safety-grid"><div class="safety-card"><strong>1. Preview</strong><span>Exact customer, entity, before value, after value and scope.</span></div><div class="safety-card"><strong>2. Approve</strong><span>Fresh human approval after reviewing evidence, risk and rollback.</span></div><div class="safety-card"><strong>3. Verify</strong><span>Read back the changed entity, run the acceptance test and save a receipt.</span></div></div>
+      <div class="hero-actions"><a class="button yellow" href="SAFETY.md">Read the safety guide</a><a class="button secondary" style="color:#fff;border-color:#76515e" href="SOURCES.md">See sources</a></div>
+    </section>
+    <footer><span>Built for @vibha.in.progress · Educational setup guide</span><span>The Command Center uses illustrative data and contacts no real account.</span></footer>
+  </main>
+  <div class="toast" id="toast">Prompt copied</div>
+  <script>
+    const toast = document.getElementById('toast');
+    function showToast(message){ toast.textContent=message; toast.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>toast.classList.remove('show'),1500); }
+    document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab)); document.querySelectorAll('.client-block').forEach(block=>block.classList.toggle('active',block.id===tab.dataset.tab)); }));
+    document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{ const value=button.parentElement.querySelector('pre').textContent.trim(); try{ await navigator.clipboard.writeText(value); }catch{ const area=document.createElement('textarea'); area.value=value; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); } showToast('Prompt copied'); }));
+  </script>
+</body>
+</html>

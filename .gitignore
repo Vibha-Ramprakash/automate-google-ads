@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+google-ads.yaml
+*credentials*.json
+*client_secret*.json
+exports/
+private-data/
+workspace/business-context.private.md
+workspace/decision-log.private.md
