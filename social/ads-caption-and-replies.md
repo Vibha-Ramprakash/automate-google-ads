@@ -107,3 +107,7 @@ Inside you will find:
 Tap below to open the guide and Command Center. 👇
 
 Button: OPEN THE FULL GUIDE
+
+Destination: https://vibha-ramprakash.github.io/automate-google-ads/
+
+Repository fallback: https://github.com/Vibha-Ramprakash/automate-google-ads
