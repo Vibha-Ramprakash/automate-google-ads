@@ -1,269 +1,1087 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>if(/^#(budget|connect|architecture|setup|codex|claude|skills|prompts|safety)$/.test(location.hash))location.replace('guide/'+location.hash)</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build a five-layer Google Ads AI workspace with the official Google Ads MCP, PPC skills, business context and human-approved changes.">
-  <title>Automate Google Ads · Full Setup Guide</title>
+  <meta name="description" content="An illustrative Google Ads AI command center with five working layers and approval-gated changes.">
+  <title>ADS · Google Ads AI Command Center</title>
   <style>
-    :root { --cream:#f3ebe0; --paper:#fffaf3; --paper2:#f8f0e7; --ink:#28181e; --muted:#765f67; --berry:#963c5a; --berry2:#5a2437; --rose:#f2dce3; --sage:#dce9dd; --green:#315d44; --yellow:#f2ce73; --line:#dccfc8; --shadow:0 18px 45px rgba(48,30,35,.10); }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--cream); color:var(--ink); font-family:Avenir, "DM Sans", Arial, sans-serif; }
-    a { color:inherit; }
-    button { font:inherit; }
-    .nav { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:18px; padding:14px max(20px, calc((100vw - 1180px)/2)); background:rgba(243,235,224,.93); backdrop-filter:blur(15px); border-bottom:1px solid rgba(119,83,94,.16); }
-    .brand { font-family:Menlo, monospace; font-size:11px; font-weight:900; letter-spacing:.12em; color:var(--berry); text-transform:uppercase; text-decoration:none; }
-    .nav-links { display:flex; gap:18px; align-items:center; color:var(--muted); font-size:12px; font-weight:800; }
-    .nav-links a { text-decoration:none; }
-    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:14px; border:1px solid var(--berry); background:var(--berry); color:#fff; font-weight:900; text-decoration:none; cursor:pointer; }
-    .button.secondary { background:transparent; color:var(--berry2); border-color:#b995a2; }
-    .button.yellow { background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
-    .wrap { width:min(1180px, calc(100% - 32px)); margin:0 auto; }
-    .hero { display:grid; grid-template-columns:1.12fr .88fr; gap:16px; padding:52px 0 18px; }
-    .hero-main, .hero-side, .panel { border:1px solid var(--line); border-radius:27px; background:var(--paper); box-shadow:var(--shadow); }
-    .hero-main { position:relative; overflow:hidden; min-height:515px; padding:48px; }
-    .hero-main::after { content:""; position:absolute; width:330px; height:330px; right:-130px; top:-120px; border:55px solid rgba(150,60,90,.06); border-radius:50%; }
-    .eyebrow { position:relative; z-index:1; color:var(--berry); font:900 11px/1 Menlo, monospace; letter-spacing:.14em; text-transform:uppercase; }
-    h1,h2,h3 { font-family:Georgia, "Times New Roman", serif; font-weight:500; }
-    h1 { position:relative; z-index:1; max-width:720px; margin:22px 0 18px; font-size:clamp(54px, 7vw, 92px); line-height:.91; letter-spacing:-.045em; }
-    h1 span { color:var(--berry); }
-    .lede { position:relative; z-index:1; max-width:690px; color:var(--muted); font-size:18px; line-height:1.55; }
-    .hero-actions { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
-    .receipt { position:relative; z-index:1; margin-top:28px; padding:13px 15px; border-radius:13px; background:var(--paper2); color:var(--muted); font:800 10px/1.5 Menlo, monospace; }
-    .hero-side { display:flex; flex-direction:column; justify-content:space-between; padding:32px; background:var(--ink); color:#fff8f0; }
-    .hero-side .eyebrow { color:#dda6b7; }
-    .hero-side h2 { margin:22px 0 10px; font-size:38px; line-height:1.05; }
-    .hero-side p { color:#d5c2c8; line-height:1.55; }
-    .stat-stack { display:grid; gap:10px; margin-top:28px; }
-    .stat { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:17px; border:1px solid #5a3845; border-radius:15px; background:#321f27; }
-    .stat strong { color:var(--yellow); font:900 28px/1 Menlo, monospace; }
-    .stat span { color:#dbcbd0; font-size:11px; font-weight:800; text-align:right; }
-    section { padding:54px 0 6px; scroll-margin-top:82px; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:20px; }
-    .section-head h2 { max-width:780px; margin:12px 0 0; font-size:clamp(38px, 5vw, 62px); line-height:.98; letter-spacing:-.035em; }
-    .section-head p { max-width:510px; margin:0; color:var(--muted); line-height:1.55; }
-    .layers { display:grid; gap:10px; }
-    .layer { display:grid; grid-template-columns:64px 1.1fr 1.5fr .9fr; gap:16px; align-items:center; padding:18px 20px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
-    .layer-num { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:var(--rose); color:var(--berry); font:900 13px/1 Menlo, monospace; }
-    .layer strong { display:block; font-size:15px; }
-    .layer small { display:block; margin-top:5px; color:var(--muted); line-height:1.35; }
-    .chips { display:flex; gap:6px; flex-wrap:wrap; }
-    .chip { padding:7px 9px; border:1px solid #d8bdc6; border-radius:999px; background:#f5e6eb; color:#723348; font:800 8px/1.2 Menlo, monospace; }
-    .output { color:var(--green); font:800 10px/1.4 Menlo, monospace; }
-    .safety-wrap { margin-top:10px; padding:18px 20px; border-radius:18px; background:var(--ink); color:#fff; display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .safety-wrap span { color:#d9c6cc; font-size:12px; }
-    .safety-wrap strong { color:var(--yellow); }
-    .setup-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:14px; }
-    .panel { padding:27px; }
-    .panel h3 { margin:0 0 9px; font-size:30px; }
-    .panel p { color:var(--muted); line-height:1.55; }
-    .checklist { display:grid; gap:9px; margin-top:20px; }
-    .check { display:grid; grid-template-columns:31px 1fr; gap:11px; align-items:start; padding:12px; border-radius:13px; background:var(--paper2); }
-    .check b { width:29px; height:29px; display:grid; place-items:center; border-radius:9px; background:var(--berry2); color:#fff; font:900 9px/1 Menlo, monospace; }
-    .check strong { display:block; font-size:12px; }
-    .check span { display:block; margin-top:4px; color:var(--muted); font-size:10px; line-height:1.4; }
-    .tabs { display:flex; gap:7px; margin:16px 0 12px; }
-    .tab { border:1px solid var(--line); border-radius:999px; background:var(--paper2); padding:9px 13px; color:var(--muted); font-size:10px; font-weight:900; cursor:pointer; }
-    .tab.active { background:var(--berry); border-color:var(--berry); color:#fff; }
-    .client-block { display:none; }
-    .client-block.active { display:block; }
-    pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:14px; background:#211319; color:#f8eee7; padding:17px; font:10px/1.55 Menlo, monospace; }
-    .note { margin-top:13px; padding:13px; border:1px solid #dfc886; border-radius:13px; background:#faedc7; color:#6c5320; font-size:10px; line-height:1.5; }
-    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-    .skill-card { padding:18px; border:1px solid var(--line); border-radius:17px; background:var(--paper); }
-    .skill-card .step { display:inline-flex; padding:6px 8px; border-radius:8px; background:var(--berry2); color:#fff; font:900 8px/1 Menlo, monospace; }
-    .skill-card h3 { margin:14px 0 8px; font-size:22px; }
-    .skill-card p { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
-    .skill-card ul { margin:13px 0 0; padding-left:17px; color:var(--muted); font-size:10px; line-height:1.55; }
-    .prompt-list { display:grid; gap:12px; }
-    details.prompt { border:1px solid var(--line); border-radius:18px; background:var(--paper); overflow:hidden; }
-    details.prompt[open] { box-shadow:var(--shadow); }
-    details.prompt summary { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:19px 21px; cursor:pointer; list-style:none; font-weight:900; }
-    details.prompt summary::-webkit-details-marker { display:none; }
-    details.prompt summary span { color:var(--berry); font:900 9px/1 Menlo, monospace; }
-    .prompt-body { padding:0 20px 20px; }
-    .prompt-body .copy { float:right; margin:0 0 8px 8px; border:0; border-radius:9px; background:var(--yellow); color:var(--ink); padding:8px 11px; font-size:9px; font-weight:900; cursor:pointer; }
-    .dark { margin-top:54px; padding:42px; border-radius:28px; background:var(--ink); color:#fff8f0; }
-    .dark h2 { margin:13px 0 13px; max-width:820px; font-size:52px; line-height:.98; }
-    .dark p { color:#d7c4ca; max-width:830px; line-height:1.6; }
-    .safety-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:24px; }
-    .safety-card { padding:17px; border:1px solid #573744; border-radius:15px; background:#321f27; }
-    .safety-card strong { color:var(--yellow); }
-    .safety-card span { display:block; margin-top:8px; color:#d7c5ca; font-size:10px; line-height:1.5; }
-    footer { padding:40px 0 60px; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
-    .toast { position:fixed; left:50%; bottom:22px; z-index:50; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 16px; border-radius:12px; background:var(--ink); color:#fff; font-size:11px; font-weight:800; transition:.2s ease; }
-    .toast.show { opacity:1; transform:translate(-50%,0); }
-    @media(max-width:900px){ .hero,.setup-grid{grid-template-columns:1fr}.layer{grid-template-columns:52px 1fr}.layer .chips,.layer .output{grid-column:2}.skill-grid,.safety-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.nav-links a:not(.button){display:none} }
-    @media(max-width:620px){ .wrap{width:min(100% - 20px,1180px)}.hero{padding-top:18px}.hero-main{padding:28px 22px;min-height:0}.hero-side,.panel,.dark{padding:22px}.hero-main h1{font-size:55px}.hero-main .lede{font-size:15px}.layer{padding:15px}.dark h2{font-size:38px}.nav{padding:10px}.button{min-height:44px;padding:0 14px;font-size:11px} }
-    .b12{font-size:12px;line-height:1.5}.quick{margin-top:14px;padding:26px;border-radius:24px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}.quick h2{margin:0 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.04}.quick ol{margin:0 0 18px;padding-left:22px;font-size:16px;line-height:1.7}.prompt-body .copy.big{float:none;display:block;width:100%;min-height:48px;margin:0 0 10px;font-size:14px}pre.big{font-size:14px;line-height:1.6;padding:20px}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.two-card{display:block;padding:22px;border-radius:20px;background:var(--paper);border:1px solid var(--line);text-decoration:none;box-shadow:var(--shadow)}.two-card b{display:block;font:500 25px/1.1 Georgia,serif}.two-card span{display:block;margin:10px 0 14px;color:var(--muted);font-size:15px;line-height:1.5}.two-card i{font-style:normal;font-weight:900;font-size:14px;color:var(--berry)}.two-card.dk{background:var(--ink);color:#fff8f0}.two-card.dk span{color:#d5c2c8}.two-card.dk i{color:var(--yellow)}@media(max-width:620px){.two{grid-template-columns:1fr}}
+    :root {
+      --canvas: #efe7dc;
+      --paper: #fffaf2;
+      --paper-2: #f8f0e7;
+      --ink: #25191d;
+      --muted: #735d64;
+      --line: #d6c8c3;
+      --berry: #8f3f58;
+      --berry-dark: #4b2431;
+      --intel: #24151b;
+      --yellow: #f0cd73;
+      --sage: #dfeadf;
+      --sage-ink: #315d44;
+      --sand: #f4e7c7;
+      --sand-ink: #70521f;
+      --rose: #f1dadd;
+      --rose-ink: #7e3044;
+      --blue: #dce8ec;
+      --blue-ink: #315a69;
+      --shadow: 0 18px 52px rgba(56, 34, 42, .09);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 11px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink); font-family: "DM Sans", Avenir, "Helvetica Neue", Arial, sans-serif; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgba(143, 63, 88, .28); outline-offset: 2px; }
+    h1, h2, h3, p { margin-top: 0; }
+
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 268px minmax(0, 1fr); }
+    .sidebar { position: sticky; top: 0; height: 100vh; padding: 28px 20px 20px; background: var(--intel); color: #fff8ef; display: flex; flex-direction: column; z-index: 20; }
+    .brand { font-size: 11px; line-height: 1; letter-spacing: .2em; text-transform: uppercase; color: #e9b6c1; }
+    .sidebar h1 { margin: 22px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 36px; line-height: .98; font-weight: 500; }
+    .sidebar .subtitle { color: #d5c1c7; font-size: 13px; line-height: 1.45; }
+    .account-chip { margin-top: 22px; padding: 13px; border: 1px solid #5c3946; border-radius: 14px; background: #311f26; }
+    .account-chip small { display: block; color: #cdaab3; font-family: Menlo, monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .account-chip strong { display: block; margin-top: 6px; font-size: 14px; }
+    .nav { display: grid; gap: 7px; margin-top: 24px; }
+    .nav button { width: 100%; min-height: 44px; border: 0; border-radius: 12px; padding: 10px 11px; background: transparent; color: #d8c8cd; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 8px; text-align: left; font-size: 13px; font-weight: 750; }
+    .nav button:hover { background: #35212a; }
+    .nav button.active { background: #fff8ef; color: var(--berry-dark); }
+    .nav-index { font-family: Menlo, monospace; color: #bd7b8e; font-size: 10px; }
+    .nav-state { width: 8px; height: 8px; border-radius: 50%; background: #6e4f59; }
+    .nav-state.ready { background: #74c88d; box-shadow: 0 0 0 4px rgba(116, 200, 141, .11); }
+    .sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid #53333f; }
+    .mini-status { display: flex; align-items: center; gap: 9px; color: #e1d1d6; font-size: 11px; line-height: 1.4; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #6fd18c; box-shadow: 0 0 0 5px rgba(111, 209, 140, .12); flex: none; }
+    .sidebar-footer small { display: block; color: #a98e96; font-size: 10px; margin-top: 8px; }
+
+    .main { min-width: 0; padding: 22px 28px 70px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .topbar-left, .topbar-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .illustrative-label, .status-pill, .range-select, .ghost-btn { border: 1px solid var(--line); background: rgba(255, 250, 242, .72); color: var(--muted); border-radius: 999px; padding: 8px 11px; font-family: Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .illustrative-label { border-color: #d3b6bf; background: #f4e5e8; color: var(--berry); }
+    .status-pill.safe { border-color: #a8c3ae; background: var(--sage); color: var(--sage-ink); }
+    .status-pill button { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-transform: inherit; }
+    .range-select { appearance: none; padding-right: 28px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 12px, calc(100% - 11px) 12px; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+    .ghost-btn { cursor: pointer; }
+    .ghost-btn:hover { border-color: var(--berry); color: var(--berry); }
+    .primary-btn, .secondary-btn, .danger-btn { border: 0; border-radius: 12px; min-height: 42px; padding: 11px 15px; font-weight: 800; transition: transform 160ms ease, filter 160ms ease; }
+    .primary-btn { background: var(--berry); color: #fff; }
+    .primary-btn.safe { background: var(--sage-ink); }
+    .secondary-btn { background: var(--yellow); color: #2d2023; }
+    .danger-btn { background: var(--rose); color: var(--rose-ink); }
+    .primary-btn:hover, .secondary-btn:hover, .danger-btn:hover { transform: translateY(-1px); filter: saturate(1.05); }
+    button:disabled { cursor: not-allowed; opacity: .45; transform: none !important; }
+
+    .view { display: none; }
+    .view.active { display: block; animation: viewIn 220ms ease both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 16px; }
+    .eyebrow { margin-bottom: 8px; color: var(--berry); font-family: Menlo, monospace; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .section-head h2 { margin-bottom: 5px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4.2vw, 60px); line-height: .98; font-weight: 500; letter-spacing: -.025em; }
+    .section-head p { margin: 0; max-width: 720px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .skill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 11px; }
+    .skill { border: 1px solid #d4bcc4; background: #f5e7ea; color: #743548; padding: 6px 8px; border-radius: 999px; font-family: Menlo, monospace; font-size: 9px; font-weight: 700; }
+    .source-note { color: var(--muted); font-family: Menlo, monospace; font-size: 9px; letter-spacing: .04em; }
+
+    .hero-grid { display: grid; grid-template-columns: 1.06fr .94fr; gap: 14px; align-items: start; }
+    .hero-card { min-height: 336px; padding: 27px; position: relative; overflow: hidden; background: var(--paper); }
+    .hero-card::after { content: ""; position: absolute; width: 210px; height: 210px; border: 42px solid rgba(143, 63, 88, .055); border-radius: 50%; right: -72px; top: -64px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-card h2 { margin: 10px 0 12px; max-width: 680px; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(43px, 5vw, 72px); line-height: .94; letter-spacing: -.035em; }
+    .hero-card h2 .hero-number { color: var(--berry); font-family: Avenir, Arial, sans-serif; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .hero-card p { color: var(--muted); max-width: 620px; font-size: 16px; line-height: 1.5; }
+    .decision-visual { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(150px, .52fr) minmax(280px, 1.48fr); gap: 18px; align-items: stretch; margin-top: 17px; }
+    .decision-total { min-height: 143px; border: 1px solid #dcc7ce; border-radius: 18px; background: #f5e3e8; display: grid; place-content: center; text-align: center; }
+    .decision-number { color: var(--berry); font-size: clamp(72px, 8vw, 106px); line-height: .78; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .decision-total span:last-child { margin-top: 16px; color: var(--berry-dark); font-family: Menlo, monospace; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .decision-mix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .decision-cell { min-height: 67px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); display: flex; align-items: center; gap: 10px; }
+    .decision-cell b { width: 31px; height: 31px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--yellow); color: var(--ink); font-family: Menlo, monospace; font-size: 12px; }
+    .decision-cell:nth-child(3) b { background: var(--rose); color: var(--rose-ink); }
+    .decision-cell:nth-child(4) b { background: var(--sage); color: var(--sage-ink); }
+    .decision-cell span { color: var(--muted); font-size: 11px; font-weight: 800; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .mini-proof { margin-top: 21px; display: flex; gap: 18px; flex-wrap: wrap; color: var(--muted); font-family: Menlo, monospace; font-size: 10px; }
+    .mini-proof b { color: var(--ink); }
+
+    .intel-card { min-height: 336px; padding: 24px; background: var(--intel); color: #fff8ef; position: relative; overflow: hidden; }
+    .intel-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .intel-title { color: #f0d5dc; font-family: Menlo, monospace; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .intel-card h3 { margin: 26px 0 10px; font-family: Georgia, serif; font-size: 31px; font-weight: 500; line-height: 1.06; }
+    .intel-card p { color: #d8c7cc; font-size: 14px; line-height: 1.55; }
+    .intel-visual { margin-top: 17px; }
+    .intel-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .intel-kpi { min-height: 78px; padding: 12px; border: 1px solid #593744; border-radius: 13px; background: #301e25; }
+    .intel-kpi strong { display: block; color: #fff8ef; font-size: clamp(22px, 2.6vw, 34px); line-height: 1; font-variant-numeric: tabular-nums; }
+    .intel-kpi:first-child strong { color: var(--yellow); }
+    .intel-kpi span { display: block; margin-top: 8px; color: #cdb8bf; font-family: Menlo, monospace; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .rate-chart { margin-top: 13px; padding: 13px; border-radius: 14px; background: #1c1015; border: 1px solid #4b303a; }
+    .rate-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: #d7c3ca; font-family: Menlo, monospace; font-size: 8px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .rate-head b { color: #78d394; }
+    .rate-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 34px; gap: 9px; align-items: center; margin-top: 8px; }
+    .rate-row span, .rate-row b { font-size: 10px; }
+    .rate-row span { color: #ddcbd0; font-weight: 800; }
+    .rate-row b { color: #fff8ef; font-family: Menlo, monospace; text-align: right; }
+    .rate-track { height: 9px; overflow: hidden; border-radius: 999px; background: #4a3039; }
+    .rate-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--yellow); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+    .rate-row.search .rate-fill { background: #70d28f; }
+    .intel-actions { display: grid; gap: 9px; margin-top: 18px; }
+    .intel-action { border: 1px solid #5f3b48; border-radius: 13px; padding: 12px 13px; background: #2f1d24; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .intel-action strong { font-size: 13px; }
+    .intel-action span { color: var(--yellow); font-family: Menlo, monospace; font-size: 10px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+    .stat { min-height: 124px; padding: 17px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); }
+    .stat.accent { background: #f3e2e7; border-color: #d8b8c1; }
+    .stat.safe { background: var(--sage); border-color: #bfd1c2; }
+    .stat.warn { background: var(--sand); border-color: #e4d19a; }
+    .stat-label { display: block; color: var(--muted); font-family: Menlo, monospace; font-size: 9px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .stat-value { display: block; margin-top: 18px; font-size: clamp(29px, 3.2vw, 45px); line-height: 1; font-weight: 850; font-variant-numeric: tabular-nums; }
+    .stat small { display: block; margin-top: 8px; color: var(--muted); font-size: 10px; }
+
+    .architecture { padding: 22px; overflow: hidden; }
+    .architecture-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .architecture-head h3 { margin: 0; font-family: Georgia, serif; font-size: 26px; font-weight: 500; }
+    .architecture-map { position: relative; display: grid; grid-template-columns: 190px 1fr 190px; gap: 16px; align-items: center; min-height: 354px; }
+    .source-column, .decision-column { display: grid; gap: 10px; position: relative; z-index: 2; }
+    .source-node, .decision-node { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
+    .source-node strong, .decision-node strong { display: block; font-size: 13px; }
+    .source-node span, .decision-node span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .source-node.mcp { background: var(--intel); color: #fff8ef; border-color: var(--intel); }
+    .source-node.mcp span { color: #d8c7cc; }
+    .layer-stack { position: relative; z-index: 2; display: grid; gap: 8px; }
+    .layer-node { border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; background: var(--paper); display: grid; grid-template-columns: 36px 1fr auto; gap: 11px; align-items: center; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+    .layer-node:hover { transform: translateX(3px); border-color: var(--berry); }
+    .layer-node .num { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #f0dce2; color: var(--berry); font-family: Menlo, monospace; font-size: 10px; font-weight: 800; }
+    .layer-node strong { display: block; font-size: 13px; }
+    .layer-node small { color: var(--muted); font-size: 10px; }
+    .layer-node .health { font-family: Menlo, monospace; font-size: 10px; font-weight: 800; color: var(--sage-ink); }
+    .map-lines { position: absolute; inset: 26px 170px 26px 170px; z-index: 0; pointer-events: none; }
+    .map-lines path { fill: none; stroke: #b8939e; stroke-width: 2; stroke-dasharray: 7 7; opacity: .65; }
+    .signal { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 6px rgba(240, 205, 115, .17); z-index: 3; opacity: 0; }
+    .architecture.playing .signal-a { animation: signalA 2.8s ease-in-out .25s both; }
+    .architecture.playing .signal-b { animation: signalB 3.1s ease-in-out .55s both; }
+    .architecture.playing .layer-node { animation: layerPulse .38s ease both; }
+    .architecture.playing .layer-node:nth-child(2) { animation-delay: .35s; }
+    .architecture.playing .layer-node:nth-child(3) { animation-delay: .7s; }
+    .architecture.playing .layer-node:nth-child(4) { animation-delay: 1.05s; }
+    .architecture.playing .layer-node:nth-child(5) { animation-delay: 1.4s; }
+    @keyframes signalA { 0% { left: 12%; top: 17%; opacity: 0; } 12% { opacity: 1; } 54% { left: 49%; top: 51%; opacity: 1; } 88% { left: 88%; top: 34%; opacity: 1; } 100% { left: 88%; top: 34%; opacity: 0; } }
+    @keyframes signalB { 0% { left: 12%; top: 67%; opacity: 0; } 12% { opacity: 1; } 54% { left: 49%; top: 62%; opacity: 1; } 88% { left: 88%; top: 76%; opacity: 1; } 100% { left: 88%; top: 76%; opacity: 0; } }
+    @keyframes layerPulse { 0% { transform: translateX(-9px); opacity: .4; } 100% { transform: none; opacity: 1; } }
+
+    .work-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 14px; }
+    .form-panel, .side-panel, .table-panel, .chart-panel { padding: 22px; }
+    .panel-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
+    .panel-title h3 { margin: 0; font-family: Georgia, serif; font-size: 27px; font-weight: 500; }
+    .panel-title p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; margin: 0 0 6px; color: var(--berry-dark); font-family: Menlo, monospace; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .field input, .field textarea, .field select { width: 100%; border: 1px solid #cdbec1; border-radius: 12px; background: #fffdf8; color: var(--ink); padding: 11px 12px; font-size: 13px; line-height: 1.45; }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .form-actions { display: flex; gap: 9px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+    .progress-ring { --p: 82; width: 118px; aspect-ratio: 1; margin: 8px auto 16px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--berry) calc(var(--p) * 1%), #eadfdc 0); position: relative; }
+    .progress-ring::before { content: ""; width: 86px; aspect-ratio: 1; border-radius: 50%; background: var(--paper); }
+    .progress-ring .ring-copy { position: absolute; text-align: center; }
+    .progress-ring strong { display: block; font-size: 27px; }
+    .progress-ring span { display: block; color: var(--muted); font-size: 8px; font-family: Menlo, monospace; text-transform: uppercase; }
+    .checklist { display: grid; gap: 8px; }
+    .check-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px; border-radius: 11px; background: var(--paper-2); border: 1px solid #e1d5d0; }
+    .check-row span { font-size: 11px; }
+    .check-row b { color: var(--sage-ink); font-family: Menlo, monospace; font-size: 9px; }
+
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 13px; flex-wrap: wrap; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filter-btn { border: 1px solid var(--line); background: var(--paper-2); color: var(--muted); border-radius: 999px; padding: 7px 10px; font-size: 10px; font-weight: 750; }
+    .filter-btn.active { background: var(--berry-dark); color: #fff; border-color: var(--berry-dark); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid #e4d9d4; text-align: left; font-size: 11px; }
+    th { color: var(--muted); background: var(--paper-2); font-family: Menlo, monospace; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fcf5ee; }
+    #review table { min-width: 580px; }
+    .evidence-row { display: none; }
+    .evidence-row.open { display: table-row; }
+    .evidence-row td { padding: 14px 16px; background: var(--intel); color: #e8dce0; line-height: 1.5; }
+    .evidence-row code { color: var(--yellow); font-family: Menlo, monospace; font-size: 9px; white-space: normal; }
+    .money { font-variant-numeric: tabular-nums; font-weight: 780; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 8px; font-size: 9px; font-weight: 800; }
+    .tag.good { background: var(--sage); color: var(--sage-ink); }
+    .tag.warn { background: var(--sand); color: var(--sand-ink); }
+    .tag.risk { background: var(--rose); color: var(--rose-ink); }
+    .tag.info { background: var(--blue); color: var(--blue-ink); }
+
+    .timeline { display: grid; gap: 10px; }
+    .timeline-item { display: grid; grid-template-columns: 72px 14px 1fr; gap: 9px; align-items: start; }
+    .timeline-time { color: var(--muted); font-family: Menlo, monospace; font-size: 9px; padding-top: 2px; }
+    .timeline-dot { width: 11px; height: 11px; margin-top: 1px; border-radius: 50%; background: var(--berry); box-shadow: 0 0 0 4px #f1dfe4; }
+    .timeline-copy strong { display: block; font-size: 11px; }
+    .timeline-copy span { color: var(--muted); font-size: 10px; line-height: 1.4; }
+    .diagnostic-live[hidden], .recent-changes[hidden] { display: none !important; }
+    .diagnostic-run-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .diagnostic-run-head h3 { margin: 0; font-family: Georgia, serif; font-size: 27px; font-weight: 500; }
+    .diagnostic-run-head p { margin: 5px 0 0; color: var(--muted); font-size: 10px; }
+    .diagnostic-count { flex: none; min-width: 62px; padding: 8px 10px; border-radius: 999px; background: var(--sand); color: var(--sand-ink); font-family: Menlo, monospace; font-size: 10px; font-weight: 800; text-align: center; }
+    .diagnostic-count.complete { background: var(--sage); color: var(--sage-ink); }
+    .diagnostic-progress { height: 8px; margin: 13px 0 12px; overflow: hidden; border-radius: 999px; background: #eadfdc; }
+    .diagnostic-progress i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--berry); transition: width 220ms ease; }
+    .diagnostic-check-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .diagnostic-check { min-height: 49px; padding: 7px 8px; border: 1px solid #e1d5d0; border-radius: 10px; background: var(--paper-2); display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 3px 8px; align-items: center; opacity: .48; transition: opacity 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease; }
+    .diagnostic-check.running { opacity: 1; background: var(--sand); border-color: #d6b85b; transform: translateX(2px); }
+    .diagnostic-check.done { opacity: 1; background: #f4f8f2; border-color: #bfd1c2; }
+    .diagnostic-icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #e4d8d5; color: var(--muted); font-family: Menlo, monospace; font-size: 10px; font-weight: 900; }
+    .diagnostic-check.running .diagnostic-icon { background: var(--yellow); color: var(--ink); animation: diagPulse .72s ease infinite alternate; }
+    .diagnostic-check.done .diagnostic-icon { background: var(--sage-ink); color: #fff; animation: checkPop 180ms ease both; }
+    .diagnostic-copy strong { display: block; color: var(--ink); font-size: 10px; line-height: 1.15; }
+    .diagnostic-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 8px; line-height: 1.2; }
+    .diagnostic-result { grid-column: 2; justify-self: start; visibility: hidden; border-radius: 999px; padding: 3px 6px; font-family: Menlo, monospace; font-size: 7px; font-weight: 800; letter-spacing: .04em; }
+    .diagnostic-check.done .diagnostic-result { visibility: visible; }
+    .diagnostic-result.pass { background: var(--sage); color: var(--sage-ink); }
+    .diagnostic-result.review { background: var(--sand); color: var(--sand-ink); }
+    .diagnostic-result.priority { background: var(--rose); color: var(--rose-ink); }
+    .diagnostic-summary { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .diagnostic-summary.show { display: grid; animation: viewIn 220ms ease both; }
+    .diagnostic-summary div { padding: 8px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--line); text-align: center; }
+    .diagnostic-summary strong { display: block; font-size: 18px; }
+    .diagnostic-summary span { display: block; margin-top: 3px; color: var(--muted); font-family: Menlo, monospace; font-size: 7px; text-transform: uppercase; }
+    .diagnostic-tools { display: none; justify-content: flex-end; margin-top: 9px; }
+    .diagnostic-tools.show { display: flex; }
+    .table-panel.checking { opacity: .56; transition: opacity 180ms ease; }
+    .table-panel.refreshed { animation: dataRefresh 650ms ease both; }
+    @keyframes diagPulse { to { transform: scale(1.08); box-shadow: 0 0 0 5px rgba(240, 205, 115, .22); } }
+    @keyframes checkPop { 50% { transform: scale(1.16); } }
+    @keyframes dataRefresh { 0% { box-shadow: 0 0 0 0 rgba(49, 93, 68, 0); } 35% { box-shadow: 0 0 0 5px rgba(49, 93, 68, .18); } 100% { box-shadow: var(--shadow); } }
+
+    .claim-box { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; padding: 16px; border-radius: 15px; background: var(--intel); color: #fff8ef; }
+    .claim-box label { color: #d9b9c3; }
+    .claim-box input { border-color: #5c3946; color: #fff8ef; background: #311f26; }
+    .claim-result { grid-column: 1 / -1; min-height: 34px; color: #d9cbd0; font-size: 11px; line-height: 1.45; }
+
+    .funnel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; align-items: end; min-height: 240px; padding: 20px 4px 4px; }
+    .funnel-step { position: relative; min-width: 0; text-align: center; }
+    .funnel-bar { width: 100%; min-height: 40px; border-radius: 11px 11px 5px 5px; background: var(--berry); transform-origin: bottom; animation: barIn 700ms cubic-bezier(.2,.8,.2,1) both; }
+    .funnel-step:nth-child(2) .funnel-bar { animation-delay: .09s; background: #a95970; }
+    .funnel-step:nth-child(3) .funnel-bar { animation-delay: .18s; background: #c2798b; }
+    .funnel-step:nth-child(4) .funnel-bar { animation-delay: .27s; background: #d6a1ad; }
+    .funnel-step:nth-child(5) .funnel-bar { animation-delay: .36s; background: #d9bd7a; }
+    .funnel-step:nth-child(6) .funnel-bar { animation-delay: .45s; background: #739b7e; }
+    @keyframes barIn { from { transform: scaleY(0); opacity: .2; } to { transform: scaleY(1); opacity: 1; } }
+    .funnel-value { display: block; margin-top: 8px; font-size: 15px; font-weight: 850; }
+    .funnel-label { display: block; margin-top: 3px; color: var(--muted); font-size: 8px; text-transform: uppercase; letter-spacing: .06em; }
+    .quality-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .quality-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
+    .quality-card strong { display: block; font-size: 22px; }
+    .quality-card span { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+
+    .profit-skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .profit-skill-card { min-width: 0; min-height: 142px; padding: 15px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background 160ms ease; }
+    .profit-skill-card:hover { transform: translateY(-2px); border-color: #ba8293; }
+    .profit-skill-card.active { border-color: var(--berry); background: #fff9f8; box-shadow: inset 0 0 0 2px rgba(147, 58, 84, .1), 0 10px 26px rgba(54, 35, 41, .08); }
+    .profit-skill-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .profit-skill-step { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; background: var(--berry-dark); color: #fff; font: 800 9px/1 Menlo, monospace; }
+    .profit-skill-card strong { display: block; font-size: 13px; line-height: 1.25; }
+    .profit-skill-card > span { display: block; margin-top: 6px; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .profit-skill-card .profit-skill-top { display: flex; margin-top: 0; color: inherit; }
+    .profit-skill-finding { display: flex; justify-content: space-between; gap: 8px; align-items: end; margin-top: 14px; padding-top: 11px; border-top: 1px solid var(--line); }
+    .profit-skill-finding b { color: var(--berry-dark); font: 850 14px/1 Menlo, monospace; }
+    .profit-skill-finding em { color: var(--muted); font: normal 700 8px/1.2 Menlo, monospace; text-align: right; text-transform: uppercase; letter-spacing: .05em; }
+    .profit-main-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(310px, .65fr); gap: 14px; }
+    .profit-main-grid > * { min-width: 0; }
+    .profit-evidence { position: relative; overflow: hidden; padding: 20px; border-radius: var(--radius-lg); background: var(--intel); color: #fff8ef; box-shadow: var(--shadow); }
+    .profit-evidence::after { content: ''; position: absolute; right: -82px; top: -92px; width: 220px; height: 220px; border: 38px solid rgba(255,255,255,.045); border-radius: 50%; pointer-events: none; }
+    .profit-evidence .eyebrow { color: #d99cad; }
+    .profit-evidence h3 { position: relative; z-index: 1; margin: 12px 0 4px; font-family: Georgia, serif; font-size: 28px; line-height: 1.03; font-weight: 500; }
+    .profit-evidence > p { position: relative; z-index: 1; color: #cfbdc3; font-size: 10px; line-height: 1.5; }
+    .evidence-hero { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 11px; align-items: end; margin: 19px 0 16px; padding: 14px; border: 1px solid #593846; border-radius: 14px; background: #322027; }
+    .evidence-hero strong { color: var(--yellow); font: 850 29px/1 Menlo, monospace; }
+    .evidence-hero span { color: #e1d4d8; font-size: 10px; line-height: 1.25; }
+    .evidence-trail { position: relative; z-index: 1; display: grid; gap: 8px; margin: 0 0 16px; }
+    .evidence-point { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; color: #e4d7db; font-size: 9px; line-height: 1.42; }
+    .evidence-point i { width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: #49303a; color: #f4cbd5; font: normal 800 8px/1 Menlo, monospace; }
+    .evidence-source { position: relative; z-index: 1; margin-bottom: 15px; padding: 10px; border-radius: 11px; background: rgba(255,255,255,.055); color: #cdbbc1; font: 8px/1.45 Menlo, monospace; }
+    .profit-evidence .primary-btn { position: relative; z-index: 1; width: 100%; background: var(--yellow); color: var(--ink); }
+    .profit-bottom-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 14px; align-items: stretch; margin-top: 14px; }
+    .profit-bottom-grid > .panel { min-width: 0; padding: 22px; overflow: hidden; }
+    .source-chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+    .source-chain .source-node { position: relative; padding: 12px 9px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper-2); min-width: 0; }
+    .source-chain .source-node:not(:last-child)::after { content: '›'; position: absolute; right: -7px; top: 50%; z-index: 2; width: 13px; height: 20px; margin-top: -10px; display: grid; place-items: center; border-radius: 6px; background: var(--berry-dark); color: #fff; font-weight: 900; }
+    .source-chain .source-node span { display: block; margin-top: 0; color: var(--muted); font: 700 7px/1.2 Menlo, monospace; text-transform: uppercase; letter-spacing: .07em; }
+    .source-chain .source-node strong { display: block; margin-top: 7px; font-size: 12px; }
+    .source-chain .source-node em { display: block; margin-top: 5px; color: var(--sage-ink); font: normal 700 7px/1.2 Menlo, monospace; }
+    .comparison-bars { display: grid; gap: 14px; margin-top: 17px; }
+    .comparison-row { display: grid; grid-template-columns: 74px 1fr 39px; gap: 9px; align-items: center; }
+    .comparison-row > span { font-size: 10px; font-weight: 800; }
+    .comparison-track { height: 14px; border-radius: 999px; background: #eadfda; overflow: hidden; }
+    .comparison-fill { height: 100%; border-radius: inherit; background: var(--berry); transition: width 480ms cubic-bezier(.2,.8,.2,1); }
+    .comparison-row.search .comparison-fill { background: var(--sage-ink); }
+    .comparison-row strong { font: 850 11px/1 Menlo, monospace; text-align: right; }
+    .profit-unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 18px; }
+    .profit-unit { padding: 11px; border-radius: 12px; background: var(--paper-2); border: 1px solid var(--line); }
+    .profit-unit span { display: block; color: var(--muted); font-size: 8px; line-height: 1.3; }
+    .profit-unit strong { display: block; margin-top: 6px; color: var(--ink); font: 850 15px/1 Menlo, monospace; }
+
+    .brief-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; }
+    .priority-list, .decision-log { display: grid; gap: 9px; }
+    .priority-card { border: 1px solid var(--line); border-radius: 15px; padding: 15px; display: grid; grid-template-columns: 37px 1fr auto; gap: 11px; align-items: start; background: var(--paper-2); }
+    .priority-card .rank { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--berry-dark); color: #fff; font-family: Menlo, monospace; font-size: 10px; }
+    .priority-card strong { display: block; font-size: 13px; }
+    .priority-card p { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+    .brief-box { padding: 20px; background: var(--intel); color: #fff8ef; border-radius: var(--radius-lg); }
+    .brief-box h3 { font-family: Georgia, serif; font-size: 27px; font-weight: 500; }
+    .brief-box ul { padding-left: 17px; color: #d9cbd0; font-size: 11px; line-height: 1.55; }
+    .brief-box .primary-btn { width: 100%; margin-top: 8px; background: var(--yellow); color: var(--ink); }
+    .log-entry { padding: 12px; border-left: 4px solid var(--berry); background: var(--paper-2); border-radius: 0 12px 12px 0; }
+    .log-entry strong { display: block; font-size: 11px; }
+    .log-entry span { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+
+    .change-list { display: grid; gap: 11px; }
+    .change-card { border: 1px solid var(--line); border-radius: 17px; background: var(--paper); overflow: hidden; }
+    .change-card.approved { border-color: #95b79e; box-shadow: inset 5px 0 0 #6ea17d; }
+    .change-card.rejected { opacity: .64; }
+    .change-head { padding: 15px 17px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; border-bottom: 1px solid #e1d6d1; }
+    .change-head h3 { margin: 0 0 4px; font-size: 15px; }
+    .change-head p { margin: 0; color: var(--muted); font-size: 10px; }
+    .change-body { padding: 15px 17px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .change-detail { padding: 11px; border-radius: 11px; background: var(--paper-2); }
+    .change-detail span { display: block; color: var(--muted); font-family: Menlo, monospace; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+    .change-detail strong { display: block; margin-top: 6px; font-size: 10px; line-height: 1.4; }
+    .change-actions { padding: 0 17px 15px; display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .change-actions .buttons { display: flex; gap: 7px; }
+    .push-bar { position: sticky; bottom: 12px; margin-top: 14px; padding: 13px 15px; border-radius: 16px; background: var(--intel); color: #fff8ef; box-shadow: 0 16px 42px rgba(36, 21, 27, .24); display: flex; justify-content: space-between; align-items: center; gap: 14px; z-index: 8; }
+    .push-bar strong { display: block; font-size: 13px; }
+    .push-bar span { color: #cdbbc0; font-size: 10px; }
+
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(23, 12, 17, .66); display: none; place-items: center; padding: 20px; }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(650px, 100%); max-height: 88vh; overflow-y: auto; background: var(--paper); border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 28px 80px rgba(20, 10, 14, .35); padding: 22px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+    .modal h2 { margin-bottom: 7px; font-family: Georgia, serif; font-size: 34px; font-weight: 500; }
+    .close-btn { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper-2); color: var(--ink); }
+    .connector-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 16px 0; }
+    .connector-item { padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper-2); }
+    .connector-item span { display: block; color: var(--muted); font-size: 9px; }
+    .connector-item strong { display: block; margin-top: 5px; font-size: 12px; }
+    .confirm-list { padding: 14px; background: var(--sand); color: var(--sand-ink); border-radius: 13px; font-size: 11px; line-height: 1.5; }
+    .confirm-row { display: flex; gap: 9px; margin-top: 16px; }
+    .confirm-row input { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 11px; }
+
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 140; min-width: 240px; max-width: 420px; padding: 13px 15px; border-radius: 13px; background: var(--sage-ink); color: #fff; box-shadow: 0 16px 42px rgba(36, 21, 27, .22); opacity: 0; transform: translateY(12px); pointer-events: none; transition: 180ms ease; font-size: 12px; }
+    .toast.show { opacity: 1; transform: none; }
+    .replay { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 44px; height: 44px; border: 1px solid #bba8ae; border-radius: 50%; background: rgba(255, 250, 242, .88); color: var(--berry); opacity: .64; box-shadow: 0 8px 24px rgba(36, 21, 27, .12); }
+    .toast + .replay { bottom: 18px; }
+
+    .film-mode .sidebar { display: none; }
+    .film-mode .shell { grid-template-columns: 1fr; }
+    .film-mode .main { width: min(1240px, 100%); margin: 0 auto; padding: 20px; }
+    .film-mode .topbar { margin-bottom: 12px; }
+    .film-mode .hero-card h2 { font-size: clamp(58px, 7vw, 88px); }
+    .film-mode .decision-number { font-size: clamp(82px, 10vw, 122px); }
+    .film-mode .stat-value { font-size: clamp(37px, 5vw, 55px); }
+
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 220px minmax(0, 1fr); }
+      .sidebar h1 { font-size: 30px; }
+      .hero-grid, .work-grid, .brief-layout, .profit-main-grid, .profit-bottom-grid { grid-template-columns: 1fr; }
+      .architecture-map { grid-template-columns: 150px 1fr 150px; }
+      .change-body { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .shell { display: block; }
+      .sidebar { position: static; height: auto; padding: 17px; }
+      .sidebar h1, .sidebar .subtitle, .account-chip, .sidebar-footer { display: none; }
+      .nav { display: flex; overflow-x: auto; margin-top: 15px; padding-bottom: 3px; }
+      .nav button { min-width: 145px; grid-template-columns: 24px 1fr; }
+      .nav-state { display: none; }
+      .main { padding: 16px 13px 70px; }
+      .topbar { align-items: flex-start; }
+      .topbar-left { max-width: 52%; }
+      .topbar-actions { justify-content: flex-end; }
+      .hero-card, .intel-card { min-height: 0; }
+      .hero-card h2 { font-size: 48px; }
+      .decision-visual { grid-template-columns: 1fr; }
+      .decision-total { min-height: 128px; }
+      .decision-mix { grid-template-columns: repeat(2, 1fr); }
+      .intel-kpis { grid-template-columns: repeat(3, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .architecture-map { display: block; }
+      .source-column, .decision-column { grid-template-columns: repeat(2, 1fr); margin-bottom: 10px; }
+      .decision-column { margin: 10px 0 0; }
+      .map-lines, .signal { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .claim-box { grid-template-columns: 1fr; }
+      .claim-result { grid-column: auto; }
+      .funnel { grid-template-columns: repeat(3, 1fr); }
+      .profit-skill-grid, .source-chain { grid-template-columns: 1fr; }
+      .source-chain .source-node:not(:last-child)::after { content: '⌄'; right: 12px; top: auto; bottom: -11px; }
+      .change-body { grid-template-columns: 1fr; }
+      .connector-grid { grid-template-columns: 1fr; }
+      .diagnostic-check-list { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+    }
+
+    .guide-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: var(--berry); color: #fffaf2; font-size: 16px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .guide-btn:hover { background: var(--berry-dark); }
+    .guide-btn:focus-visible { outline: 3px solid rgba(143, 63, 88, .28); outline-offset: 2px; }
+    .film-mode .guide-btn { display: none; }
+    @media (max-width: 760px) {
+      .topbar { flex-wrap: wrap; }
+      .topbar-left, .topbar-actions { max-width: none; width: 100%; justify-content: flex-start; }
+      .guide-btn { order: -1; width: 100%; min-height: 54px; font-size: 17px; }
+      .topbar-actions { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <a class="brand" href="#top">@vibha.in.progress · ADS</a>
-    <div class="nav-links"><a href="#architecture">Architecture</a><a href="#setup">Setup</a><a href="#prompts">Prompts</a><a class="button" href="app/command-center.html">Open Command Center</a></div>
-  </nav>
-  <main class="wrap" id="top">
-    <section id="budget" style="padding:26px 0 0"><div class="eyebrow b12">Commented BUDGET? Everything is on this page</div>
-      <div class="quick"><h2>Start here: find your wasted money in five minutes.</h2>
-        <ol><li>In Google Ads, open your <b>search terms report</b> and download it.</li><li>Drop the file into Claude.</li><li>Paste this prompt and fill in the two brackets.</li></ol>
-        <div class="prompt-body" style="padding:0"><button class="copy big" type="button">COPY PROMPT</button><pre class="big">This is my search terms report from Google Ads. I sell [what you sell] in [where].
-
-1. Sort every search into three groups: clearly not a buyer, probably a buyer, and not sure.
-2. Add up what each group cost me, and show me the sum.
-3. For the "clearly not a buyer" group, tell me in a few words why, and give me the words to block, ready to copy.
-4. Don't block anything just because it has no sales yet. If it only had a few clicks, put it in "not sure" and tell me what to watch.
-5. Tell me the one thing you'd change first.
-
-Only use the numbers in my file. If something is missing, ask me. Don't change anything in my account, I'll do that myself.</pre></div></div>
-      <div class="two"><a class="two-card" href="#setup"><b>My full Google Ads system</b><span>Connects Claude to your account, so you don’t download files. It looks, you decide. The setup takes a while.</span><i>Open the setup ↓</i></a>
-      <a class="two-card dk" href="meridian/"><b>The full Meridian setup</b><span>Add one sheet, press play in your browser, and see which ad channel seems to bring in sales. Try it with practice numbers first. For your own, you need 2 to 3 years.</span><i>Open the Meridian setup →</i></a></div></section>
-    <section id="connect" style="padding:14px 0 0"><div class="quick"><div class="eyebrow b12">From the reel · the connector way</div>
-      <h2 style="margin-top:12px">Let Claude read your account for you.</h2>
-        <ol><li><b>Pick a connector.</b> <a href="https://windsor.ai/connect/google_ads-claude/">Windsor</a> is the easier one, with a free plan. <a href="https://composio.dev/toolkits/googleads">Composio</a> is more technical. Neither one sponsors me.</li>
-        <li><b>Block changes first.</b> Both can also change your ads, not only read them. In Claude, open the connector’s settings and block every tool that changes, creates or pauses something.</li>
-        <li><b>Paste this prompt.</b></li></ol>
-        <div class="prompt-body" style="padding:0"><button class="copy big" type="button">COPY PROMPT</button><pre class="big">Look at my Google Ads account for the last 30 full days, using the connector I added.
-
-Only read. Don't change, pause, add or remove anything, even if you think it would help.
-
-1. Show me the searches that cost me money and brought no sales or leads, most expensive first.
-2. Tell me which ones are clearly not buyers and which ones you're not sure about, and why.
-3. Add up what the clearly wrong ones cost me, and show me the sum.
-4. Give me the words to block, ready to copy. I'll add them myself.
-
-Only use numbers from my account. If something is missing, say so.</pre></div>
-        <p style="margin:18px 0 0;color:var(--muted);font-size:15px;line-height:1.55"><b style="color:var(--ink)">The /ads skill in the reel</b> is Claude Ads, free and open source, made by AgriciDaniel. <a href="https://github.com/AgriciDaniel/claude-ads">Get it here</a>. It’s now called Paid Ads, so the command can look a little different from the reel.</p></div></section>
-    <div class="hero">
-      <article class="hero-main">
-        <div class="eyebrow">The full guide · free repository</div>
-        <h1>Let AI run your Google Ads <span>decision system.</span></h1>
-        <p class="lede">Connect account evidence through the official Google Ads MCP, add business context, apply 12 PPC skills, and keep every change behind a human approval gate.</p>
-        <div class="hero-actions"><a class="button" href="#setup">Start the setup</a><a class="button secondary" href="app/command-center.html">Try the Command Center</a><a class="button secondary" href="https://github.com/Vibha-Ramprakash/automate-google-ads">View GitHub repo</a></div>
-        <div class="receipt">READ-ONLY FIRST · SOURCE RECEIPTS · BUSINESS OUTCOMES · HUMAN-APPROVED CHANGES</div>
-      </article>
-      <aside class="hero-side">
-        <div><div class="eyebrow">What is inside</div><h2>A working package, not a prompt dump.</h2><p>Clone it into Claude Code or Codex. The right skill folders, workspace templates, client instructions and safety rules are already in place.</p></div>
-        <div class="stat-stack"><div class="stat"><strong>5</strong><span>decision layers</span></div><div class="stat"><strong>12</strong><span>bundled PPC skills</span></div><div class="stat"><strong>1</strong><span>mandatory approval gate</span></div></div>
-      </aside>
-    </div>
-
-    <section id="architecture">
-      <div class="section-head"><div><div class="eyebrow">The architecture</div><h2>MCP brings data. Skills bring method. Context makes it yours.</h2></div><p>The system separates account facts from business judgment. Every layer produces an inspectable output for the next one.</p></div>
-      <div class="layers">
-        <div class="layer"><span class="layer-num">01</span><div><strong>Context &amp; Memory</strong><small>Goals, economics, landing pages, rules, CRM stages and prior decisions.</small></div><div class="chips"><span class="chip">INVESTIGATION METHODOLOGY</span><span class="chip">BUSINESS CONTEXT</span></div><span class="output">Saved context</span></div>
-        <div class="layer"><span class="layer-num">02</span><div><strong>Account Review</strong><small>Campaign structure, spend, conversion actions, GAQL evidence and recent changes.</small></div><div class="chips"><span class="chip">ACCOUNT DIAGNOSTIC</span><span class="chip">GAQL PATTERNS</span><span class="chip">CHANGE HISTORY</span></div><span class="output">Evidence-backed findings</span></div>
-        <div class="layer"><span class="layer-num">03</span><div><strong>Search Terms &amp; Ads</strong><small>Intent classification, consensus negatives and website-verified claims.</small></div><div class="chips"><span class="chip">SQR PIPELINE</span><span class="chip">AD COPY VERIFICATION</span></div><span class="output">Review-ready drafts</span></div>
-        <div class="layer"><span class="layer-num">04</span><div><strong>Tracking &amp; Profit</strong><small>Ads, GA4, forms, CRM stages, completed outcomes and contribution profit.</small></div><div class="chips"><span class="chip">CONVERSION HEALTH</span><span class="chip">GA4 CROSS ANALYSIS</span><span class="chip">LEAD QUALITY</span></div><span class="output">Profit diagnosis</span></div>
-        <div class="layer"><span class="layer-num">05</span><div><strong>Current State</strong><small>A ranked weekly brief and a durable record of what humans decided.</small></div><div class="chips"><span class="chip">PORTFOLIO HEALTH</span><span class="chip">CLIENT COMMUNICATION</span><span class="chip">DECISION LOG</span></div><span class="output">Prioritized action queue</span></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Command center navigation">
+      <div class="brand">@vibha.in.progress</div>
+      <h1>Google Ads<br>Command Center</h1>
+      <p class="subtitle">Five layers of context, diagnostics and human-approved action.</p>
+      <div class="account-chip">
+        <small>Illustrative workspace</small>
+        <strong>Northstar Home Services</strong>
       </div>
-      <div class="safety-wrap"><div><strong>MUTATION SAFETY</strong><br><span>Wraps all five layers with preview, approval, receipt, acceptance test and rollback.</span></div><span>Default state: READ-ONLY</span></div>
-    </section>
+      <nav class="nav">
+        <button class="active" data-view="overview"><span class="nav-index">00</span><span>Control room</span><i class="nav-state ready"></i></button>
+        <button data-view="context"><span class="nav-index">01</span><span>Context & Memory</span><i class="nav-state ready"></i></button>
+        <button data-view="review"><span class="nav-index">02</span><span>Account Review</span><i class="nav-state ready"></i></button>
+        <button data-view="search"><span class="nav-index">03</span><span>Search Terms & Ads</span><i class="nav-state ready"></i></button>
+        <button data-view="profit"><span class="nav-index">04</span><span>Tracking & Profit</span><i class="nav-state ready"></i></button>
+        <button data-view="current"><span class="nav-index">05</span><span>Current State</span><i class="nav-state ready"></i></button>
+        <button data-view="changes"><span class="nav-index">06</span><span>Mutation Safety</span><i class="nav-state" id="changeNavState"></i></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="mini-status"><span class="live-dot"></span><strong>Google Ads MCP · Connected</strong></div>
+        <small>Illustrative data. No real ad account is connected.</small>
+      </div>
+    </aside>
 
-    <section id="setup">
-      <div class="section-head"><div><div class="eyebrow">Setup</div><h2>From empty folder to a read-only account review.</h2></div><p>Complete the first four steps before you ask for recommendations. Add GA4, CRM and profit sources only after the account connection works.</p></div>
-      <div class="setup-grid">
-        <article class="panel"><h3>Your setup order</h3><p>Use the same sequence for Claude Code and Codex.</p><div class="checklist">
-          <div class="check"><b>01</b><div><strong>Clone the repository</strong><span>The umbrella skill, 12 sub-skills, templates and prompts arrive together.</span></div></div>
-          <div class="check"><b>02</b><div><strong>Complete business context</strong><span>Fill the goals, economics, account rules, data sources and prior decisions.</span></div></div>
-          <div class="check"><b>03</b><div><strong>Prepare Google Cloud</strong><span>Enable Google Ads API, obtain the required developer-token access and create Application Default Credentials.</span></div></div>
-          <div class="check"><b>04</b><div><strong>Connect the official MCP</strong><span>Keep it to Google's published read tools and verify accessible customer IDs.</span></div></div>
-          <div class="check"><b>05</b><div><strong>Run the baseline</strong><span>Use Prompt 4 for the 42-point inspection and recent-change review.</span></div></div>
-          <div class="check"><b>06</b><div><strong>Add outcome sources</strong><span>Document GA4, form, CRM and profit join keys before comparing lead quality.</span></div></div>
-        </div></article>
-        <article class="panel"><div class="eyebrow">Client configuration</div><h3>Choose your AI tool</h3><div class="tabs"><button class="tab active" data-tab="codex">Codex</button><button class="tab" data-tab="claude">Claude Code</button></div>
-          <div class="client-block active" id="codex"><p>Open the cloned repository in Codex. Repository skills are already placed under <code>.agents/skills</code>. Add the MCP block from <code>mcp/codex-config.example.toml</code> to a trusted project configuration.</p><pre>git clone https://github.com/Vibha-Ramprakash/automate-google-ads.git
-cd automate-google-ads
-codex</pre><div class="note">Codex can use a project-scoped <code>.codex/config.toml</code>. Keep secret values in environment variables or a secret manager, not in Git.</div></div>
-          <div class="client-block" id="claude"><p>Open the cloned repository in Claude Code. The same skills are included under <code>.claude/skills</code>. Use <code>mcp/claude-code.example.json</code> as the MCP configuration template.</p><pre>git clone https://github.com/Vibha-Ramprakash/automate-google-ads.git
-cd automate-google-ads
-claude</pre><div class="note">Replace placeholders locally. Never paste the developer token or OAuth secrets into chat or commit them to the repository.</div></div>
-          <p><a href="https://github.com/googleads/google-ads-mcp"><strong>Official Google Ads MCP source</strong></a></p>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="illustrative-label">Illustrative data</span>
+          <span class="status-pill safe"><button id="openMcp" type="button">● MCP connected</button></span>
+        </div>
+        <div class="topbar-actions">
+          <select class="range-select" id="globalRange" aria-label="Reporting range">
+            <option value="30">Last 30 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+          <button class="ghost-btn" id="resetAll" type="button">Reset</button>
+          <button class="ghost-btn" id="filmMode" type="button">Film mode</button>
+          <a class="guide-btn" href="guide/">Open guide →</a>
+        </div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div class="hero-grid">
+          <article class="panel hero-card">
+            <div class="hero-copy">
+              <div class="eyebrow">Weekly decision brief · Monday 09:00</div>
+              <div class="decision-visual" aria-label="Four decisions need human review">
+                <div class="decision-total"><span class="decision-number" data-count="4">0</span><span>Human decisions</span></div>
+                <div class="decision-mix" aria-label="Decision mix">
+                  <div class="decision-cell"><b>1</b><span>Budget</span></div>
+                  <div class="decision-cell"><b>1</b><span>Search terms</span></div>
+                  <div class="decision-cell"><b>1</b><span>Tracking</span></div>
+                  <div class="decision-cell"><b>1</b><span>Ad copy</span></div>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <button class="primary-btn" data-go="changes">Review 4 decisions</button>
+                <button class="secondary-btn" id="runBrief">Run fresh brief</button>
+              </div>
+              <div class="mini-proof"><span><b>100%</b> context complete</span><span><b>08:57</b> last sync</span><span><b>0</b> automatic changes</span></div>
+            </div>
+          </article>
+          <aside class="panel intel-card">
+            <div class="intel-top"><span class="intel-title">What the workspace concluded</span><span class="tag good">Ready to review</span></div>
+            <div class="intel-visual">
+              <div class="intel-kpis">
+                <div class="intel-kpi"><strong data-money="3990">$0</strong><span>Waste signal</span></div>
+                <div class="intel-kpi"><strong data-percent="31">0%</strong><span>PMax qualified</span></div>
+                <div class="intel-kpi"><strong data-percent="58">0%</strong><span>Search qualified</span></div>
+              </div>
+              <div class="rate-chart" aria-label="Qualified lead rate comparison">
+                <div class="rate-head"><span>Qualified lead rate</span><b>Search +27 pts</b></div>
+                <div class="rate-row"><span>PMax</span><div class="rate-track"><i class="rate-fill" data-bar="31"></i></div><b>31%</b></div>
+                <div class="rate-row search"><span>Search</span><div class="rate-track"><i class="rate-fill" data-bar="58"></i></div><b>58%</b></div>
+              </div>
+            </div>
+            <div class="intel-actions">
+              <div class="intel-action"><strong>Review PMax budget</strong><span>$3,990 waste signal</span></div>
+              <div class="intel-action"><strong>Draft 4 negatives</strong><span>SQR consensus 3/3</span></div>
+              <div class="intel-action"><strong>Fix primary conversion</strong><span>High tracking risk</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="stats" aria-label="Account summary">
+          <div class="stat"><span class="stat-label">Spend monitored</span><strong class="stat-value" data-money="48720">$0</strong><small>Across 5 campaigns</small></div>
+          <div class="stat warn"><span class="stat-label">Waste flagged</span><strong class="stat-value" data-money="8940">$0</strong><small>Evidence, not an automatic cut</small></div>
+          <div class="stat accent"><span class="stat-label">Pending decisions</span><strong class="stat-value" id="pendingStat">7</strong><small>Human approval required</small></div>
+          <div class="stat safe"><span class="stat-label">Tracking health</span><strong class="stat-value" data-percent="92">0%</strong><small>One high-risk issue open</small></div>
+        </div>
+
+        <article class="panel architecture playing" id="architecturePanel">
+          <div class="architecture-head">
+            <div><div class="eyebrow">Live architecture view</div><h3>Context in. Decisions out.</h3></div>
+            <button class="ghost-btn" id="replayMap" type="button">Replay flow</button>
+          </div>
+          <div class="architecture-map">
+            <div class="source-column">
+              <div class="source-node mcp"><strong>Google Ads MCP</strong><span>Connected · read tools</span></div>
+              <div class="source-node"><strong>GA4 + forms</strong><span>Conversion signals</span></div>
+              <div class="source-node"><strong>CRM outcomes</strong><span>Qualified · sold · profit</span></div>
+              <div class="source-node"><strong>Business context</strong><span>Rules · goals · decisions</span></div>
+            </div>
+            <div class="layer-stack">
+              <button class="layer-node" data-go="context"><span class="num">01</span><span><strong>Context & Memory</strong><small>Business goals, rules and outcomes</small></span><span class="health">100%</span></button>
+              <button class="layer-node" data-go="review"><span class="num">02</span><span><strong>Account Review</strong><small>Diagnostics, GAQL and change history</small></span><span class="health">14 checks</span></button>
+              <button class="layer-node" data-go="search"><span class="num">03</span><span><strong>Search Terms & Ads</strong><small>Intent, negatives and verified copy</small></span><span class="health">4 drafts</span></button>
+              <button class="layer-node" data-go="profit"><span class="num">04</span><span><strong>Tracking & Profit</strong><small>Ads to qualified revenue</small></span><span class="health">5 sources</span></button>
+              <button class="layer-node" data-go="current"><span class="num">05</span><span><strong>Current State</strong><small>Priorities, weekly brief and log</small></span><span class="health">Updated</span></button>
+            </div>
+            <div class="decision-column">
+              <div class="decision-node"><strong>Weekly brief</strong><span>Ranked by business impact</span></div>
+              <div class="decision-node"><strong>Change drafts</strong><span>Before, after, evidence, risk</span></div>
+              <div class="decision-node"><strong>Human decision</strong><span>Approve, reject or edit</span></div>
+              <div class="decision-node"><strong>Approved push</strong><span>Second confirmation required</span></div>
+            </div>
+            <svg class="map-lines" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C180 20 170 55 350 55 S520 30 700 30 M0 100 C180 100 170 115 350 115 S520 105 700 105 M0 180 C180 180 170 175 350 175 S520 185 700 185 M0 260 C180 260 170 235 350 235 S520 260 700 260"/></svg>
+            <span class="signal signal-a"></span><span class="signal signal-b"></span>
+          </div>
         </article>
+      </section>
+
+      <section class="view" id="context">
+        <div class="section-head">
+          <div><div class="eyebrow">Layer 1 · Context & Memory</div><h2>Teach it the business first.</h2><p>Edit the fictional example below. The form saves to this browser and changes the workspace completeness score.</p><div class="skill-row"><span class="skill">CLIENT WORKSPACE</span><span class="skill">INVESTIGATION METHODOLOGY</span></div></div>
+          <span class="source-note">Source: editable workspace</span>
+        </div>
+        <div class="work-grid">
+          <article class="panel form-panel">
+            <div class="panel-title"><div><h3>Business context form</h3><p>Dummy data is prefilled so the filming view is ready immediately.</p></div><span class="tag info">Saved locally</span></div>
+            <form id="contextForm">
+              <div class="form-grid">
+                <div class="field"><label for="businessName">Business name</label><input id="businessName" name="businessName" value="Northstar Home Services"></div>
+                <div class="field"><label for="market">Primary market</label><input id="market" name="market" value="Austin metro · English campaigns"></div>
+                <div class="field full"><label for="goals">Business goals</label><textarea id="goals" name="goals">Grow qualified emergency-service bookings while protecting margin. Prioritize completed jobs and contribution profit over raw lead volume.</textarea></div>
+                <div class="field"><label for="targetCpa">Qualified lead target</label><input id="targetCpa" name="targetCpa" value="$165 maximum qualified-lead CPA"></div>
+                <div class="field"><label for="margin">Profit assumption</label><input id="margin" name="margin" value="38% contribution margin after technician cost"></div>
+                <div class="field full"><label for="rules">Account rules</label><textarea id="rules" name="rules">Never change budgets by more than 10% in one step. Never add a negative keyword without checking geo intent. Never publish an ad claim that is absent from the landing page.</textarea></div>
+                <div class="field full"><label for="landingPages">Landing pages</label><textarea id="landingPages" name="landingPages">/emergency-plumbing · /boiler-repair · /same-day-appointments · /service-areas/zurich</textarea></div>
+                <div class="field"><label for="qualifiedLead">Qualified lead definition</label><input id="qualifiedLead" name="qualifiedLead" value="Booked job with address inside service area"></div>
+                <div class="field"><label for="crmStages">CRM outcome stages</label><input id="crmStages" name="crmStages" value="New → Qualified → Booked → Completed → Won"></div>
+                <div class="field full"><label for="priorDecision">Previous decision</label><textarea id="priorDecision" name="priorDecision">Sep 7: Held Brand Search budget steady because impression share loss was rank-led, not budget-led. Review after seven complete days.</textarea></div>
+              </div>
+              <div class="form-actions"><button class="primary-btn" type="submit">Save context</button><button class="secondary-btn" id="resetContext" type="button">Reset context</button><span class="source-note" id="contextSavedAt">Example loaded · not sent anywhere</span></div>
+            </form>
+          </article>
+          <aside class="panel side-panel">
+            <div class="panel-title"><div><h3>Context completeness</h3><p>The model can only reason from context it can retrieve.</p></div></div>
+            <div class="progress-ring" id="contextRing"><div class="ring-copy"><strong id="contextPercent">92%</strong><span>complete</span></div></div>
+            <div class="checklist" id="contextChecklist">
+              <div class="check-row"><span>Goals and economics</span><b>READY</b></div>
+              <div class="check-row"><span>Account rules</span><b>READY</b></div>
+              <div class="check-row"><span>Landing pages</span><b>READY</b></div>
+              <div class="check-row"><span>CRM outcome stages</span><b>READY</b></div>
+              <div class="check-row"><span>Previous decisions</span><b>READY</b></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="review">
+        <div class="section-head">
+          <div><div class="eyebrow">Layer 2 · Account Review</div><h2>Find what changed before guessing why.</h2><p>Fourteen read-only checks combine campaign evidence, GAQL patterns and recent change history.</p><div class="skill-row"><span class="skill">ACCOUNT DIAGNOSTIC</span><span class="skill">GAQL QUERY PATTERNS</span><span class="skill">CHANGE HISTORY CHECKER</span></div></div>
+          <button class="primary-btn" id="runDiagnostic">Run diagnostic</button>
+        </div>
+        <div class="work-grid">
+          <article class="panel table-panel" id="campaignHealthPanel">
+            <div class="panel-title"><div><h3>Campaign health</h3><p>Equal 30-day period with qualified CRM outcomes joined.</p></div><span class="tag warn" id="diagnosticStatus">3 issues</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Spend</th><th>Reported CPA</th><th>Qualified rate</th><th>Waste signal</th><th>Verdict</th></tr></thead><tbody id="campaignRows"></tbody></table></div>
+          </article>
+          <aside class="panel side-panel" id="reviewSidePanel">
+            <div class="recent-changes" id="recentChangesView">
+              <div class="panel-title"><div><h3>Recent changes</h3><p>Checked before performance diagnosis.</p></div></div>
+              <div class="timeline">
+                <div class="timeline-item"><span class="timeline-time">Sep 12</span><span class="timeline-dot"></span><span class="timeline-copy"><strong>PMax budget +18%</strong><span>Google Ads UI · System user</span></span></div>
+                <div class="timeline-item"><span class="timeline-time">Sep 10</span><span class="timeline-dot"></span><span class="timeline-copy"><strong>Call conversion set primary</strong><span>Imported action · tracking review needed</span></span></div>
+                <div class="timeline-item"><span class="timeline-time">Sep 08</span><span class="timeline-dot"></span><span class="timeline-copy"><strong>RSA headline changed</strong><span>“Same-day guaranteed” added</span></span></div>
+                <div class="timeline-item"><span class="timeline-time">Sep 07</span><span class="timeline-dot"></span><span class="timeline-copy"><strong>Brand budget held</strong><span>Decision log · approved by owner</span></span></div>
+              </div>
+            </div>
+            <div class="diagnostic-live" id="diagnosticLive" hidden aria-live="polite">
+              <div class="diagnostic-run-head"><div><h3 id="diagnosticHeadline">Running account review</h3><p id="diagnosticPhase">Preparing read-only checks...</p></div><span class="diagnostic-count" id="diagnosticCount">0 / 14</span></div>
+              <div class="diagnostic-progress"><i id="diagnosticBar"></i></div>
+              <div class="diagnostic-check-list" id="diagnosticCheckList"></div>
+              <div class="diagnostic-summary" id="diagnosticSummary"><div><strong>11</strong><span>Passed</span></div><div><strong>2</strong><span>Review</span></div><div><strong>1</strong><span>Priority</span></div></div>
+              <div class="diagnostic-tools" id="diagnosticTools"><button class="filter-btn" id="showRecentChanges" type="button">Show change history</button></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="search">
+        <div class="section-head">
+          <div><div class="eyebrow">Layer 3 · Search Terms & Ads</div><h2>Sort intent. Verify every claim.</h2><p>Select terms, draft negatives and check ad language against landing-page evidence.</p><div class="skill-row"><span class="skill">SQR PIPELINE</span><span class="skill">AD COPY VERIFICATION STANDARD</span></div></div>
+          <button class="primary-btn" id="draftNegatives">Draft selected negatives</button>
+        </div>
+        <article class="panel table-panel">
+          <div class="toolbar"><div class="filters" id="intentFilters"><button class="filter-btn active" data-intent="all">All</button><button class="filter-btn" data-intent="high">High intent</button><button class="filter-btn" data-intent="low">Low intent</button><button class="filter-btn" data-intent="informational">Informational</button><button class="filter-btn" data-intent="off-brand">Off-brand</button></div><span class="source-note">3-run consensus · fictional terms</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Select</th><th>Search term</th><th>Intent</th><th>Spend</th><th>Conversions</th><th>Suggested move</th></tr></thead><tbody id="searchRows"></tbody></table></div>
+          <div class="claim-box">
+            <div class="field"><label for="claimText">Ad claim</label><input id="claimText" value="Same-day service guaranteed"></div>
+            <div class="field"><label for="evidenceText">Landing-page evidence</label><input id="evidenceText" value="Same-day appointments may be available"></div>
+            <button class="secondary-btn" id="verifyClaim">Verify claim</button>
+            <div class="claim-result" id="claimResult">Run verification before this claim can enter a change draft.</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="profit">
+        <div class="section-head">
+          <div><div class="eyebrow">Layer 4 · Tracking & Profit</div><h2>A cheap lead is not always a good lead.</h2><p>Compare Ads, Analytics, forms, CRM stages, completed jobs and contribution profit.</p><div class="skill-row"><span class="skill">CONVERSION TRACKING HEALTH</span><span class="skill">GA4 CROSS ANALYSIS</span><span class="skill">GA4 LEAD QUALITY INVESTIGATION</span></div></div>
+          <div class="filters" id="profitRanges"><button class="filter-btn" data-range="14">14 days</button><button class="filter-btn active" data-range="30">30 days</button><button class="filter-btn" data-range="90">90 days</button></div>
+        </div>
+        <div class="profit-skill-grid" id="profitSkillGrid">
+          <button class="profit-skill-card active" data-profit-skill="tracking">
+            <span class="profit-skill-top"><span class="profit-skill-step">01</span><span class="tag risk">HIGH RISK</span></span>
+            <strong>Conversion Tracking Health</strong><span>Audits conversion actions, primary status and duplicate counting.</span>
+            <span class="profit-skill-finding"><b id="profitTrackingMetric">1 duplicate</b><em>7 actions checked</em></span>
+          </button>
+          <button class="profit-skill-card" data-profit-skill="ga4">
+            <span class="profit-skill-top"><span class="profit-skill-step">02</span><span class="tag info">JOINED</span></span>
+            <strong>GA4 Cross Analysis</strong><span>Reconciles Ads clicks with GA4 sessions and conversion events.</span>
+            <span class="profit-skill-finding"><b id="profitGa4Metric">87% match</b><em>13% gap traced</em></span>
+          </button>
+          <button class="profit-skill-card" data-profit-skill="quality">
+            <span class="profit-skill-top"><span class="profit-skill-step">03</span><span class="tag good">DECISION</span></span>
+            <strong>GA4 Lead Quality Investigation</strong><span>Connects campaign leads to CRM stages, jobs and profit.</span>
+            <span class="profit-skill-finding"><b id="profitQualityMetric">+27 pts</b><em>Search vs PMax</em></span>
+          </button>
+        </div>
+        <div class="profit-main-grid">
+          <article class="panel chart-panel">
+            <div class="panel-title"><div><h3>Outcome reconciliation funnel</h3><p id="funnelPeriod">Last 30 days · joined dataset</p></div><span class="tag good">5 sources joined</span></div>
+            <div class="funnel" id="funnel"></div>
+          </article>
+          <aside class="profit-evidence" aria-live="polite">
+            <div class="eyebrow">Selected skill · evidence</div>
+            <h3 id="profitEvidenceTitle">Conversion Tracking Health</h3>
+            <p id="profitEvidenceSummary">The skill inspected conversion configuration before trusting reported CPA.</p>
+            <div class="evidence-hero"><strong id="profitEvidenceMetric">1</strong><span id="profitEvidenceLabel">duplicate primary call action found</span></div>
+            <div class="evidence-trail" id="profitEvidenceTrail"></div>
+            <div class="evidence-source" id="profitEvidenceSource">SOURCE RECEIPT · Google Ads conversion actions + recent change history</div>
+            <button class="primary-btn" id="profitEvidenceAction">Review tracking fix</button>
+          </aside>
+        </div>
+        <div class="profit-bottom-grid">
+          <article class="panel">
+            <div class="panel-title"><div><h3>How the sources reconcile</h3><p>Every number keeps its origin and match status.</p></div><span class="tag good">TRACEABLE</span></div>
+            <div class="source-chain">
+              <div class="source-node"><span>Google Ads</span><strong id="sourceClicks">8,420 clicks</strong><em>✓ campaign ID</em></div>
+              <div class="source-node"><span>GA4</span><strong id="sourceSessions">7,325 sessions</strong><em>✓ date + source</em></div>
+              <div class="source-node"><span>Forms</span><strong id="sourceLeads">276 leads</strong><em>✓ GCLID joined</em></div>
+              <div class="source-node"><span>CRM</span><strong id="sourceQualified">169 qualified</strong><em>✓ lead ID</em></div>
+              <div class="source-node"><span>Jobs</span><strong id="sourceProfit">$38.4K profit</strong><em>✓ offline outcome</em></div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-title"><div><h3>Lead quality by campaign type</h3><p>Qualified rate, not platform conversion count.</p></div><span class="tag warn">PMax GAP</span></div>
+            <div class="comparison-bars">
+              <div class="comparison-row"><span>PMax</span><div class="comparison-track"><div class="comparison-fill" id="pmaxQualityBar" style="width:31%"></div></div><strong id="pmaxQualityValue">31%</strong></div>
+              <div class="comparison-row search"><span>Search</span><div class="comparison-track"><div class="comparison-fill" id="searchQualityBar" style="width:58%"></div></div><strong id="searchQualityValue">58%</strong></div>
+            </div>
+            <div class="profit-unit-grid">
+              <div class="profit-unit"><span>PMax contribution profit per lead</span><strong id="pmaxProfitLead">$78</strong></div>
+              <div class="profit-unit"><span>Search contribution profit per lead</span><strong id="searchProfitLead">$184</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="current">
+        <div class="section-head">
+          <div><div class="eyebrow">Layer 5 · Current State</div><h2>Open the account knowing what matters.</h2><p>Portfolio Health ranks the work. Client Communication turns evidence into a weekly brief. The workspace saves the decision trail.</p><div class="skill-row"><span class="skill">PORTFOLIO HEALTH PRIORITIZATION</span><span class="skill">CLIENT COMMUNICATION STANDARDS</span><span class="skill">DECISION LOG</span></div></div>
+          <button class="secondary-btn" id="copyBrief">Copy weekly brief</button>
+        </div>
+        <div class="brief-layout">
+          <article class="panel table-panel">
+            <div class="panel-title"><div><h3>Priority queue</h3><p>Ranked by profit risk, confidence and reversibility.</p></div><span class="tag risk">2 urgent</span></div>
+            <div class="priority-list">
+              <div class="priority-card"><span class="rank">01</span><div><strong>Fix call conversion counting</strong><p>High-confidence measurement problem. Bidding may be learning from duplicate signals.</p></div><button class="filter-btn" data-go="changes">Review</button></div>
+              <div class="priority-card"><span class="rank">02</span><div><strong>Review PMax budget increase</strong><p>Qualified rate fell after the Sep 12 increase. Stage a reversible 9.5% reduction.</p></div><button class="filter-btn" data-go="changes">Review</button></div>
+              <div class="priority-card"><span class="rank">03</span><div><strong>Add four reviewed negatives</strong><p>All four terms reached 3-run off-brand consensus. Human review remains required.</p></div><button class="filter-btn" data-go="search">Inspect</button></div>
+              <div class="priority-card"><span class="rank">04</span><div><strong>Replace unsupported RSA claim</strong><p>The landing page supports availability, not a guarantee.</p></div><button class="filter-btn" data-go="search">Inspect</button></div>
+            </div>
+          </article>
+          <aside class="brief-box">
+            <div class="eyebrow" style="color:var(--yellow)">Weekly account brief</div>
+            <h3>Stable spend, weaker downstream quality.</h3>
+            <ul><li>Spend: $48,720 across five campaigns.</li><li>Potential waste: $8,940 pending review.</li><li>PMax qualified rate: 31%, lowest in the account.</li><li>One primary conversion needs a tracking fix.</li><li>Four off-brand terms are ready for negative-keyword review.</li></ul>
+            <button class="primary-btn" id="addDecisionNote">Add brief to decision log</button>
+          </aside>
+        </div>
+        <article class="panel table-panel" style="margin-top:14px">
+          <div class="panel-title"><div><h3>Decision log</h3><p>What was decided, why, by whom and what happens next.</p></div></div>
+          <div class="decision-log" id="decisionLog"></div>
+        </article>
+      </section>
+
+      <section class="view" id="changes">
+        <div class="section-head">
+          <div><div class="eyebrow">Mutation Safety · wraps all five layers</div><h2>Preview. Approve. Then push.</h2><p>Every draft carries evidence, risk, an acceptance test and rollback. Pushes require a second confirmation.</p><div class="skill-row"><span class="skill">MUTATION SAFETY</span><span class="skill">DRY RUN</span><span class="skill">HUMAN APPROVAL</span></div></div>
+          <span class="status-pill safe">0 automatic changes</span>
+        </div>
+        <div class="change-list" id="changeList"></div>
+        <div class="push-bar">
+          <div><strong id="pushTitle">No changes approved</strong><span id="pushSubtitle">Review a draft before a push becomes available.</span></div>
+          <button class="secondary-btn" id="pushApproved" disabled>Push approved changes</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="mcpModal" role="dialog" aria-modal="true" aria-labelledby="mcpTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">Connection details</div><h2 id="mcpTitle">Google Ads MCP</h2><p class="source-note">Illustrative connection · no real credentials stored</p></div><button class="close-btn" data-close="mcpModal" aria-label="Close">×</button></div>
+      <div class="connector-grid">
+        <div class="connector-item"><span>Workspace</span><strong>Northstar Home Services</strong></div>
+        <div class="connector-item"><span>Example customer ID</span><strong>123-456-7890</strong></div>
+        <div class="connector-item"><span>Access mode</span><strong>Read tools + staged changes</strong></div>
+        <div class="connector-item"><span>Last sync</span><strong id="lastSync">Today at 08:57</strong></div>
       </div>
-    </section>
+      <div class="checklist"><div class="check-row"><span>list_accessible_customers</span><b>READY</b></div><div class="check-row"><span>search account resources</span><b>READY</b></div><div class="check-row"><span>get_resource_metadata</span><b>READY</b></div><div class="check-row"><span>Live mutation tools</span><b style="color:var(--rose-ink)">NOT CONNECTED</b></div></div>
+      <div class="form-actions"><button class="primary-btn" id="syncMcp">Refresh data</button><button class="ghost-btn" data-close="mcpModal">Close</button></div>
+    </div>
+  </div>
 
-    <section id="skills">
-      <div class="section-head"><div><div class="eyebrow">Skill package</div><h2>The playbooks behind every screen.</h2></div><p>The public PPC folders are bundled at a fixed source snapshot. Scripts and reference files are included, not just the top-level instructions.</p></div>
-      <div class="skill-grid">
-        <article class="skill-card"><span class="step">LAYER 1</span><h3>Context</h3><p>Business judgment enters before account diagnosis.</p><ul><li>Google Ads Command Center</li><li>Investigation Methodology</li><li>Business Context workspace</li></ul></article>
-        <article class="skill-card"><span class="step">LAYER 2</span><h3>Account review</h3><p>Read-only evidence finds what changed and where money is leaking.</p><ul><li>Account Diagnostic</li><li>GAQL Query Patterns</li><li>Change History Checker</li></ul></article>
-        <article class="skill-card"><span class="step">LAYER 3</span><h3>Search &amp; ads</h3><p>Consensus classification and verified website claims.</p><ul><li>SQR Pipeline</li><li>Ad Copy Verification Standard</li></ul></article>
-        <article class="skill-card"><span class="step">LAYER 4</span><h3>Tracking &amp; profit</h3><p>Platform conversions are reconciled with business outcomes.</p><ul><li>Conversion Tracking Health</li><li>GA4 Cross Analysis</li><li>GA4 Lead Quality Investigation</li></ul></article>
-        <article class="skill-card"><span class="step">LAYER 5</span><h3>Current state</h3><p>Findings become a prioritized, source-attributed weekly brief.</p><ul><li>Portfolio Health Prioritization</li><li>Client Communication Standards</li><li>Decision Log</li></ul></article>
-        <article class="skill-card"><span class="step">WRAPPER</span><h3>Mutation safety</h3><p>No live write without exact scope and fresh human approval.</p><ul><li>Dry-run preview</li><li>Approval gate</li><li>Readback and rollback</li></ul></article>
-      </div>
-      <p style="margin-top:18px"><a class="button secondary" href="SKILL-MAP.md">Open the full skill map</a></p>
-    </section>
+  <div class="modal-backdrop" id="pushModal" role="dialog" aria-modal="true" aria-labelledby="pushModalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">Second confirmation</div><h2 id="pushModalTitle">Push approved changes?</h2><p class="source-note">This only updates illustrative data inside this browser.</p></div><button class="close-btn" data-close="pushModal" aria-label="Close">×</button></div>
+      <div class="confirm-list" id="confirmList"></div>
+      <div class="field" style="margin-top:16px"><label for="confirmText">Type APPROVE CHANGES</label><input id="confirmText" autocomplete="off" placeholder="APPROVE CHANGES"></div>
+      <div class="form-actions"><button class="primary-btn safe" id="confirmPush" disabled>Confirm push</button><button class="ghost-btn" data-close="pushModal">Cancel</button></div>
+    </div>
+  </div>
 
-    <section id="prompts">
-      <div class="section-head"><div><div class="eyebrow">Copy-paste prompts</div><h2>Nine prompts to set up and run the system.</h2></div><p>Open a card, replace the bracketed fields and copy it. Credentials never belong inside a prompt.</p></div>
-      <div class="prompt-list">
-        <details class="prompt" open><summary>Prompt 1: Create client workspace <span>START HERE</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Set up this repository as a Google Ads decision workspace for [BUSINESS NAME].
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="replay" id="replayAll" aria-label="Replay opening animation">↺</button>
 
-First read AGENTS.md or CLAUDE.md and the google-ads-command-center umbrella skill. Then interview me to complete workspace/business-context.md. Gather the business goal, monthly budget, target cost per qualified lead, average contribution profit, protected campaigns, budget limits, approved ad claims with source URLs, excluded locations, CRM stages, join keys, seasonality, and prior decisions that must not be reversed.
-
-Ask only for business facts. Do not ask me to paste credentials into chat. Do not connect accounts or recommend changes yet. Save the completed context locally, list any missing fields, and wait for my approval before continuing.</pre></div></details>
-        <details class="prompt"><summary>Prompt 2: Connect the Google Ads MCP <span>READ-ONLY</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Help me connect the official googleads/google-ads-mcp server to this client in read-only mode.
-
-Verify that pipx is available, that the Google Ads API is enabled in my Google Cloud project, and that Application Default Credentials include the adwords and cloud-platform scopes. Use the example in the mcp folder for this client. Tell me where to set GOOGLE_APPLICATION_CREDENTIALS, GOOGLE_PROJECT_ID, GOOGLE_ADS_DEVELOPER_TOKEN, and GOOGLE_ADS_LOGIN_CUSTOMER_ID if a manager account is involved.
-
-Do not ask me to paste secret values into chat. Do not write secrets into the repository. After configuration, restart the client, list the available MCP tools, call list_accessible_customers, report the accessible customer IDs, and stop. Do not run account queries or mutations yet.</pre></div></details>
-        <details class="prompt"><summary>Prompt 3: Verify the skill package <span>12 SKILLS</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Inspect the local Google Ads skill package in this repository.
-
-Confirm that the google-ads-command-center umbrella skill and these 12 sub-skills are available: investigation-methodology, account-diagnostic, gaql-query-patterns, change-history-checker, sqr-pipeline, ad-copy-verification-standard, conversion-tracking-health, ga4-cross-analysis, ga4-lead-quality-investigation, portfolio-health-prioritization, client-communication-standards, and mutation-safety.
-
-Return a five-layer skill map, flag missing files or script prerequisites, and confirm that the default operating mode is read-only. Do not install packages or change the account without asking first.</pre></div></details>
-        <details class="prompt"><summary>Prompt 4: Run baseline account diagnostic <span>42 CHECKS</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Run a read-only baseline review for Google Ads customer ID [CUSTOMER ID] over [DATE RANGE].
-
-Read workspace/business-context.md first. Load google-ads-command-center, investigation-methodology, account-diagnostic, gaql-query-patterns, and change-history-checker. Use the official MCP to retrieve the evidence required for the 42-point diagnostic. Inspect recent changes before explaining performance.
-
-Return the date range, data freshness, queries used, GREEN/YELLOW/RED checks, estimated waste, confirmed findings, open hypotheses, and the five highest-priority investigations. Include source receipts. Do not create or execute mutations.</pre></div></details>
-        <details class="prompt"><summary>Prompt 5: Review search terms and ad claims <span>VERIFY</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Review search terms and ad claims for Google Ads customer ID [CUSTOMER ID] over the last [30] complete days.
-
-Load sqr-pipeline and ad-copy-verification-standard. Pull search terms with a GAQL source receipt. Classify each term in three independent passes as high intent, low intent, informational, or off-brand. Only place terms with three-run consensus into a human review table. Check geographic conflicts before recommending a negative.
-
-For every ad claim, retrieve the relevant landing page and quote the exact supporting sentence with its URL. If the website does not support the claim, mark it blocked and leave replacement fields empty until verified copy exists.
-
-Return review tables only. Do not upload negatives or edit ads.</pre></div></details>
-        <details class="prompt"><summary>Prompt 6: Investigate tracking and profit <span>OUTCOMES</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Investigate tracking and business outcomes for Google Ads customer ID [CUSTOMER ID] over [DATE RANGE].
-
-Load conversion-tracking-health, ga4-cross-analysis, and ga4-lead-quality-investigation. Read the business goal and economics from workspace/business-context.md. Audit conversion actions first. Then compare Google Ads clicks and conversions with GA4 sessions and events, form submissions, CRM qualified stages, completed sales or jobs, revenue, and contribution profit.
-
-Document the source, freshness, join key, matched rows, and unmatched rows for every dataset. Compare campaign types using qualified rate and contribution profit, not platform CPA alone. Separate confirmed findings from hypotheses and missing data. Return prioritized recommendations with acceptance tests. Do not change tracking or campaigns.</pre></div></details>
-        <details class="prompt"><summary>Prompt 7: Build the current-state brief <span>WEEKLY</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Build the weekly Google Ads current-state brief for [BUSINESS NAME].
-
-Load portfolio-health-prioritization and client-communication-standards. Use only evidence already gathered in this workspace. Rank the work by profit risk, confidence, urgency, and reversibility. Structure the brief as Background, Analysis, and Conclusions. Include what was checked, what changed, what is confirmed, what remains uncertain, and the top five actions with owners and review dates.
-
-Append material decisions to workspace/decision-log.md. Do not claim that any recommendation was applied unless a mutation receipt exists.</pre></div></details>
-        <details class="prompt"><summary>Prompt 8: Stage a change safely <span>NO EXECUTION</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Stage, but do not execute, the following proposed Google Ads change: [CHANGE].
-
-Load mutation-safety. Resolve the exact customer and entity IDs. Produce a dry-run preview with the current value, proposed value, entity count, evidence, risk, expected effect, acceptance test, monitoring window, and exact rollback. State which write-capable tool or script would be used.
-
-Stop after the preview and wait for my fresh approval. Do not invent or reuse an approval phrase. Do not execute a broader scope than the preview.</pre></div></details>
-        <details class="prompt"><summary>Prompt 9: Create a weekly read-only check <span>RECURRING</span></summary><div class="prompt-body"><button class="copy">COPY PROMPT</button><pre>Create a recurring read-only Google Ads review every Monday at 09:00 in [TIMEZONE].
-
-Each run should read the saved business context, confirm data freshness, run the account diagnostic, inspect recent changes, review search-term waste, audit conversion health, compare qualified-lead and profit outcomes when those sources are available, and update the current-state brief.
-
-Stay quiet when nothing material changed. Notify me only for a new high-risk finding, stale or failed data, a decision that needs human review, or a completed brief. Never execute Google Ads mutations from the recurring task.</pre></div></details>
-      </div>
-    </section>
-
-    <section class="dark" id="safety">
-      <div class="eyebrow">The non-negotiable wrapper</div><h2>Recommendations are drafts until a human approves the exact change.</h2><p>Google's official MCP currently supplies read/search tools. Real writes require a separate approved script or connector. This repository keeps retrieval, recommendation, approval and execution as distinct states.</p>
-      <div class="safety-grid"><div class="safety-card"><strong>1. Preview</strong><span>Exact customer, entity, before value, after value and scope.</span></div><div class="safety-card"><strong>2. Approve</strong><span>Fresh human approval after reviewing evidence, risk and rollback.</span></div><div class="safety-card"><strong>3. Verify</strong><span>Read back the changed entity, run the acceptance test and save a receipt.</span></div></div>
-      <div class="hero-actions"><a class="button yellow" href="SAFETY.md">Read the safety guide</a><a class="button secondary" style="color:#fff;border-color:#76515e" href="SOURCES.md">See sources</a></div>
-    </section>
-    <footer><span>Built for @vibha.in.progress · Educational setup guide</span><span>The Command Center uses illustrative data and contacts no real account.</span></footer>
-  </main>
-  <div class="toast" id="toast">Prompt copied</div>
   <script>
+    const STORAGE_KEY = 'vibha-google-ads-command-center-v1';
+    const defaultContext = {
+      businessName: 'Northstar Home Services', market: 'Austin metro · English campaigns',
+      goals: 'Grow qualified emergency-service bookings while protecting margin. Prioritize completed jobs and contribution profit over raw lead volume.',
+      targetCpa: '$165 maximum qualified-lead CPA', margin: '38% contribution margin after technician cost',
+      rules: 'Never change budgets by more than 10% in one step. Never add a negative keyword without checking geo intent. Never publish an ad claim that is absent from the landing page.',
+      landingPages: '/emergency-plumbing · /boiler-repair · /same-day-appointments · /service-areas/zurich',
+      qualifiedLead: 'Booked job with address inside service area', crmStages: 'New → Qualified → Booked → Completed → Won',
+      priorDecision: 'Sep 7: Held Brand Search budget steady because impression share loss was rank-led, not budget-led. Review after seven complete days.'
+    };
+    const campaigns = [
+      ['Brand Search', 6200, 84, '62%', 380, 'Healthy', 'good'],
+      ['Emergency Plumbing', 14800, 122, '43%', 3100, 'Review', 'warn'],
+      ['Boiler Repair Search', 10900, 160, '56%', 1470, 'Watch', 'info'],
+      ['PMax Services', 12300, 141, '31%', 3990, 'Priority', 'risk'],
+      ['Retargeting', 4520, 103, '55%', 0, 'Healthy', 'good']
+    ];
+    const searchTerms = [
+      { id: 1, term: 'emergency plumber zurich', intent: 'high', spend: 940, conversions: 8, move: 'Keep' },
+      { id: 2, term: 'plumber jobs zurich', intent: 'off-brand', spend: 1180, conversions: 0, move: 'Draft negative' },
+      { id: 3, term: 'how to fix leaking tap', intent: 'informational', spend: 640, conversions: 1, move: 'Review intent' },
+      { id: 4, term: 'boiler repair same day', intent: 'high', spend: 1320, conversions: 9, move: 'Keep' },
+      { id: 5, term: 'plumbing course online', intent: 'off-brand', spend: 880, conversions: 0, move: 'Draft negative' },
+      { id: 6, term: 'diy boiler pressure', intent: 'low', spend: 510, conversions: 0, move: 'Draft negative' },
+      { id: 7, term: 'plumber salary switzerland', intent: 'off-brand', spend: 730, conversions: 0, move: 'Draft negative' },
+      { id: 8, term: 'book boiler technician', intent: 'high', spend: 1040, conversions: 7, move: 'Keep' }
+    ];
+    const baseChanges = [
+      { id: 'negatives', title: 'Add four account negatives', subtitle: 'SQR Pipeline · Search Terms', before: 'jobs, course, DIY and salary traffic active', after: '4 reviewed negatives added', evidence: '$3,300 illustrative spend · 0 qualified leads', risk: 'Medium · check geo conflicts', test: 'Off-brand spend falls with no qualified-lead loss', rollback: 'Remove shared-list entries', state: 'pending' },
+      { id: 'pmax', title: 'Reduce PMax daily budget by 9.5%', subtitle: 'Account Diagnostic · Tracking & Profit', before: '$420/day', after: '$380/day', evidence: '31% qualified rate after Sep 12 increase', risk: 'Medium · volume may fall', test: 'Qualified CPA improves over 14 complete days', rollback: 'Restore $420/day', state: 'pending' },
+      { id: 'tracking', title: 'Move duplicate call action to secondary', subtitle: 'Conversion Tracking Health', before: 'Primary bidding signal', after: 'Secondary observation signal', evidence: 'Duplicate CRM calls in 18% of illustrative rows', risk: 'High · bidding signal changes', test: 'No duplicate primary call conversions for 7 days', rollback: 'Restore primary status', state: 'pending' },
+      { id: 'copy', title: 'Replace unsupported RSA guarantee', subtitle: 'Ad Copy Verification Standard', before: 'Same-day service guaranteed', after: 'Same-day appointments may be available', evidence: 'Exact wording present on landing page', risk: 'Low · copy only', test: 'Ad approved and claim matches source', rollback: 'Restore prior verified RSA asset', state: 'pending' }
+    ];
+    const defaultLog = [
+      { title: 'Brand Search budget held', meta: 'Sep 7 · Human approved · Review after seven complete days' },
+      { title: 'PMax increase flagged for review', meta: 'Sep 13 · AI recommendation · No change made' }
+    ];
+
+    const stored = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } })();
+    const state = {
+      context: { ...defaultContext, ...(stored.context || {}) },
+      changes: Array.isArray(stored.changes) ? stored.changes : structuredClone(baseChanges),
+      log: Array.isArray(stored.log) ? stored.log : structuredClone(defaultLog),
+      selectedTerms: new Set(), range: stored.range || 30
+    };
+
     const toast = document.getElementById('toast');
-    function showToast(message){ toast.textContent=message; toast.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>toast.classList.remove('show'),1500); }
-    document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===tab)); document.querySelectorAll('.client-block').forEach(block=>block.classList.toggle('active',block.id===tab.dataset.tab)); }));
-    document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{ const value=button.parentElement.querySelector('pre').textContent.trim(); try{ await navigator.clipboard.writeText(value); }catch{ const area=document.createElement('textarea'); area.value=value; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); } showToast('Prompt copied'); }));
+    function showToast(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove('show'), 1700); }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ context: state.context, changes: state.changes, log: state.log, range: state.range })); }
+    function money(value) { return '$' + Number(value).toLocaleString('en-US'); }
+
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'profit') renderFunnel(state.range);
+    }
+    document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+    document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => showView(button.dataset.go)));
+
+    function animateCounters() {
+      const start = performance.now(); const duration = 1250;
+      document.querySelectorAll('[data-count],[data-money],[data-percent]').forEach(el => {
+        const target = Number(el.dataset.count || el.dataset.money || el.dataset.percent);
+        const tick = now => {
+          const p = Math.min(1, (now - start) / duration); const eased = 1 - Math.pow(1 - p, 3); const value = Math.round(target * eased);
+          el.textContent = el.dataset.money ? money(value) : el.dataset.percent ? value + '%' : value;
+          if (p < 1) requestAnimationFrame(tick);
+        }; requestAnimationFrame(tick);
+      });
+      document.querySelectorAll('[data-bar]').forEach(el => { el.style.width = '0%'; void el.offsetWidth; requestAnimationFrame(() => { el.style.width = el.dataset.bar + '%'; }); });
+    }
+    function replayArchitecture() { const panel = document.getElementById('architecturePanel'); panel.classList.remove('playing'); void panel.offsetWidth; panel.classList.add('playing'); }
+    function replayAll() { showView('overview'); animateCounters(); replayArchitecture(); }
+    document.getElementById('replayMap').addEventListener('click', replayArchitecture);
+    document.getElementById('replayAll').addEventListener('click', replayAll);
+
+    const diagnosticChecks = [
+      { title: 'Account identity + currency', detail: 'Northstar · AUD · GMT+10', result: 'PASS', tone: 'pass' },
+      { title: 'Complete reporting window', detail: '30 complete days compared', result: 'PASS', tone: 'pass' },
+      { title: 'Campaign delivery status', detail: '5 active campaigns found', result: 'PASS', tone: 'pass' },
+      { title: 'Budget pacing variance', detail: 'PMax budget increased 18%', result: 'REVIEW', tone: 'review' },
+      { title: 'Bid strategy stability', detail: 'No learning resets detected', result: 'PASS', tone: 'pass' },
+      { title: 'Conversion action settings', detail: '1 duplicate primary signal', result: 'REVIEW', tone: 'review' },
+      { title: 'Search-term waste', detail: '4 negative drafts identified', result: 'PASS', tone: 'pass' },
+      { title: 'Negative keyword conflicts', detail: '0 geo-intent conflicts', result: 'PASS', tone: 'pass' },
+      { title: 'Ad claim verification', detail: '1 replacement draft prepared', result: 'PASS', tone: 'pass' },
+      { title: 'Landing-page availability', detail: '4 of 4 pages reachable', result: 'PASS', tone: 'pass' },
+      { title: 'Geo + device anomalies', detail: 'No material anomaly found', result: 'PASS', tone: 'pass' },
+      { title: 'Network performance split', detail: 'Stable after normalization', result: 'PASS', tone: 'pass' },
+      { title: 'Change-history correlation', detail: '4 recent events joined', result: 'PASS', tone: 'pass' },
+      { title: 'CRM qualified-outcome join', detail: 'PMax qualified rate: 31%', result: 'PRIORITY', tone: 'priority' }
+    ];
+    let diagnosticRunToken = 0;
+    function renderDiagnosticChecklist() {
+      document.getElementById('diagnosticCheckList').innerHTML = diagnosticChecks.map((check, index) => `<div class="diagnostic-check" data-check-index="${index}"><span class="diagnostic-icon">${String(index + 1).padStart(2, '0')}</span><span class="diagnostic-copy"><strong>${check.title}</strong><span>${check.detail}</span></span><span class="diagnostic-result ${check.tone}">${check.result}</span></div>`).join('');
+    }
+    function resetDiagnosticDisplay() {
+      diagnosticRunToken += 1;
+      const button = document.getElementById('runDiagnostic');
+      button.disabled = false; button.textContent = 'Run diagnostic';
+      document.getElementById('recentChangesView').hidden = false;
+      document.getElementById('diagnosticLive').hidden = true;
+      document.getElementById('diagnosticStatus').textContent = '3 issues';
+      document.getElementById('campaignHealthPanel').classList.remove('checking', 'refreshed');
+    }
+    function finishDiagnosticRun(token, button) {
+      if (token !== diagnosticRunToken) return;
+      button.disabled = false; button.textContent = 'Run diagnostic again';
+      document.getElementById('diagnosticHeadline').textContent = '14 checks complete';
+      document.getElementById('diagnosticPhase').textContent = '3 evidence-backed issues are ready for review.';
+      const count = document.getElementById('diagnosticCount'); count.textContent = '14 / 14'; count.classList.add('complete');
+      document.getElementById('diagnosticBar').style.width = '100%';
+      document.getElementById('diagnosticSummary').classList.add('show');
+      document.getElementById('diagnosticTools').classList.add('show');
+      document.getElementById('diagnosticStatus').textContent = '14 / 14 · 3 issues';
+      renderCampaigns();
+      const panel = document.getElementById('campaignHealthPanel'); panel.classList.remove('checking', 'refreshed'); void panel.offsetWidth; panel.classList.add('refreshed');
+      setTimeout(() => panel.classList.remove('refreshed'), 750);
+      showToast('14 read-only checks complete. 3 issues refreshed.');
+    }
+    function runDiagnosticSequence(button) {
+      diagnosticRunToken += 1; const token = diagnosticRunToken;
+      renderDiagnosticChecklist();
+      document.getElementById('recentChangesView').hidden = true;
+      document.getElementById('diagnosticLive').hidden = false;
+      document.getElementById('diagnosticHeadline').textContent = 'Running account review';
+      document.getElementById('diagnosticPhase').textContent = 'Reading Google Ads, change history and CRM outcomes...';
+      const count = document.getElementById('diagnosticCount'); count.textContent = '0 / 14'; count.classList.remove('complete');
+      document.getElementById('diagnosticBar').style.width = '0%';
+      document.getElementById('diagnosticSummary').classList.remove('show');
+      document.getElementById('diagnosticTools').classList.remove('show');
+      document.getElementById('campaignHealthPanel').classList.add('checking');
+      button.disabled = true; button.textContent = 'Running 14 checks...';
+      const runStep = index => {
+        if (token !== diagnosticRunToken) return;
+        if (index >= diagnosticChecks.length) { setTimeout(() => finishDiagnosticRun(token, button), 180); return; }
+        const row = document.querySelector(`[data-check-index="${index}"]`);
+        row.classList.add('running');
+        document.getElementById('diagnosticPhase').textContent = `Checking ${diagnosticChecks[index].title.toLowerCase()}...`;
+        setTimeout(() => {
+          if (token !== diagnosticRunToken) return;
+          row.classList.remove('running'); row.classList.add('done'); row.querySelector('.diagnostic-icon').textContent = '✓';
+          const completed = index + 1;
+          count.textContent = `${completed} / 14`;
+          document.getElementById('diagnosticBar').style.width = `${completed / diagnosticChecks.length * 100}%`;
+          setTimeout(() => runStep(index + 1), 60);
+        }, 240);
+      };
+      runStep(0);
+    }
+
+    function renderCampaigns() {
+      document.getElementById('campaignRows').innerHTML = campaigns.map((c, index) => `<tr><td><strong>${c[0]}</strong></td><td class="money">${money(c[1])}</td><td class="money">$${c[2]}</td><td>${c[3]}</td><td class="money">${money(c[4])}</td><td><span class="tag ${c[6]}">${c[5]}</span> <button class="filter-btn" data-evidence="${index}">Evidence</button></td></tr><tr class="evidence-row" id="evidence-${index}"><td colspan="6"><strong>Illustrative GAQL receipt:</strong> <code>campaign.name = "${c[0]}" · segments.date DURING LAST_30_DAYS · metrics.cost_micros · metrics.conversions</code><br>Joined locally with qualified CRM outcomes. Illustrative values only.</td></tr>`).join('');
+      document.querySelectorAll('[data-evidence]').forEach(button => button.addEventListener('click', () => document.getElementById(`evidence-${button.dataset.evidence}`).classList.toggle('open')));
+    }
+    document.getElementById('runDiagnostic').addEventListener('click', event => runDiagnosticSequence(event.currentTarget));
+    document.getElementById('showRecentChanges').addEventListener('click', () => { document.getElementById('diagnosticLive').hidden = true; document.getElementById('recentChangesView').hidden = false; });
+
+    function renderSearch(intent = 'all') {
+      const rows = searchTerms.filter(item => intent === 'all' || item.intent === intent);
+      document.getElementById('searchRows').innerHTML = rows.map(item => `<tr><td><input type="checkbox" data-term-id="${item.id}" ${state.selectedTerms.has(item.id) ? 'checked' : ''} aria-label="Select ${item.term}"></td><td><strong>${item.term}</strong></td><td><span class="tag ${item.intent === 'high' ? 'good' : item.intent === 'off-brand' ? 'risk' : item.intent === 'low' ? 'warn' : 'info'}">${item.intent}</span></td><td class="money">${money(item.spend)}</td><td>${item.conversions}</td><td>${item.move}</td></tr>`).join('');
+      document.querySelectorAll('[data-term-id]').forEach(input => input.addEventListener('change', () => { const id = Number(input.dataset.termId); input.checked ? state.selectedTerms.add(id) : state.selectedTerms.delete(id); }));
+    }
+    document.querySelectorAll('#intentFilters .filter-btn').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('#intentFilters .filter-btn').forEach(b => b.classList.toggle('active', b === button)); renderSearch(button.dataset.intent); }));
+    document.getElementById('draftNegatives').addEventListener('click', () => {
+      const eligible = [...state.selectedTerms].map(id => searchTerms.find(t => t.id === id)).filter(t => t && t.move === 'Draft negative');
+      if (!eligible.length) return showToast('Select at least one suggested negative.');
+      const change = state.changes.find(c => c.id === 'negatives'); change.after = `${eligible.length} reviewed negative${eligible.length === 1 ? '' : 's'}: ${eligible.map(t => t.term).join(', ')}`; change.state = 'pending'; saveState(); renderChanges(); showToast(`${eligible.length} negative${eligible.length === 1 ? '' : 's'} staged for review.`);
+    });
+    document.getElementById('verifyClaim').addEventListener('click', () => {
+      const claim = document.getElementById('claimText').value.trim(); const evidence = document.getElementById('evidenceText').value.trim(); const result = document.getElementById('claimResult');
+      if (!claim || !evidence) { result.textContent = 'Missing evidence. Keep the field empty rather than publish an unsupported claim.'; result.style.color = '#f2b9c5'; return; }
+      if (/guaranteed/i.test(claim) && !/guaranteed/i.test(evidence)) { result.textContent = 'BLOCKED: the source supports availability, not a guarantee. A verified replacement is already staged.'; result.style.color = '#f2b9c5'; }
+      else { result.textContent = 'VERIFIED: the claim is supported by the supplied landing-page evidence.'; result.style.color = '#99d9aa'; }
+    });
+
+    const profitData = {
+      14: { funnel: [['Clicks','3,940',205],['Leads','118',170],['Qualified','69',135],['Booked','47',110],['Revenue','$42.8K',86],['Profit','$16.3K',64]], sessions: '3,310', tracking: '91%', ga4: '84%', pmax: 29, search: 53, pmaxProfit: '$69', searchProfit: '$158' },
+      30: { funnel: [['Clicks','8,420',220],['Leads','276',182],['Qualified','169',145],['Booked','112',116],['Revenue','$101K',91],['Profit','$38.4K',68]], sessions: '7,325', tracking: '92%', ga4: '87%', pmax: 31, search: 58, pmaxProfit: '$78', searchProfit: '$184' },
+      90: { funnel: [['Clicks','24,880',235],['Leads','812',194],['Qualified','491',154],['Booked','326',124],['Revenue','$296K',98],['Profit','$112K',73]], sessions: '22,139', tracking: '94%', ga4: '89%', pmax: 33, search: 60, pmaxProfit: '$82', searchProfit: '$191' }
+    };
+    let selectedProfitSkill = 'tracking';
+    function profitEvidenceFor(key, data) {
+      const gap = data.search - data.pmax;
+      const evidence = {
+        tracking: {
+          title: 'Conversion Tracking Health',
+          summary: 'The skill inspected conversion configuration before trusting reported CPA.',
+          metric: '1', label: 'duplicate primary call action found',
+          points: [`7 conversion actions audited · ${data.tracking} active`, 'Call lead and imported CRM call overlap in 18% of matched rows', 'Bidding risk is high because both actions are marked primary'],
+          source: 'SOURCE RECEIPT · Google Ads conversion actions + recent change history',
+          action: 'Review tracking fix', view: 'changes'
+        },
+        ga4: {
+          title: 'GA4 Cross Analysis',
+          summary: 'The skill reconciled platform clicks with Analytics sessions and events.',
+          metric: data.ga4, label: 'Ads-to-GA4 session match rate',
+          points: [`${data.funnel[0][1]} ad clicks compared with ${data.sessions} GA4 sessions`, `${100 - Number(data.ga4.replace('%',''))}% gap isolated to consent, redirects and unmatched campaign tags`, 'The gap is stable by device, so no performance conclusion is based on it alone'],
+          source: 'SOURCE RECEIPT · Ads campaign ID + GA4 source / medium + event timestamp',
+          action: 'Inspect account evidence', view: 'review'
+        },
+        quality: {
+          title: 'GA4 Lead Quality Investigation',
+          summary: 'The skill followed leads beyond the platform conversion into real business outcomes.',
+          metric: `+${gap} pts`, label: 'Search qualified-rate advantage',
+          points: [`PMax qualifies at ${data.pmax}% versus Search at ${data.search}%`, `Contribution profit per lead: ${data.pmaxProfit} PMax versus ${data.searchProfit} Search`, 'Recommendation uses CRM stage and completed-job profit, not reported CPA alone'],
+          source: 'SOURCE RECEIPT · GCLID + CRM lead ID + completed-job contribution profit',
+          action: 'Review PMax budget draft', view: 'changes'
+        }
+      };
+      return evidence[key];
+    }
+    function renderProfitEvidence() {
+      const data = profitData[state.range] || profitData[30];
+      const item = profitEvidenceFor(selectedProfitSkill, data);
+      document.querySelectorAll('[data-profit-skill]').forEach(card => card.classList.toggle('active', card.dataset.profitSkill === selectedProfitSkill));
+      document.getElementById('profitEvidenceTitle').textContent = item.title;
+      document.getElementById('profitEvidenceSummary').textContent = item.summary;
+      document.getElementById('profitEvidenceMetric').textContent = item.metric;
+      document.getElementById('profitEvidenceLabel').textContent = item.label;
+      document.getElementById('profitEvidenceTrail').innerHTML = item.points.map((point, index) => `<div class="evidence-point"><i>${index + 1}</i><span>${point}</span></div>`).join('');
+      document.getElementById('profitEvidenceSource').textContent = item.source;
+      document.getElementById('profitEvidenceAction').textContent = item.action;
+      document.getElementById('profitEvidenceAction').dataset.targetView = item.view;
+    }
+    function renderFunnel(range) {
+      state.range = Number(range); saveState();
+      const data = profitData[state.range] || profitData[30];
+      const gap = data.search - data.pmax;
+      document.getElementById('funnelPeriod').textContent = `Last ${state.range} days · joined dataset`;
+      document.getElementById('funnel').innerHTML = data.funnel.map(([label,value,height]) => `<div class="funnel-step"><div class="funnel-bar" style="height:${height}px"></div><strong class="funnel-value">${value}</strong><span class="funnel-label">${label}</span></div>`).join('');
+      document.getElementById('profitTrackingMetric').textContent = '1 duplicate';
+      document.getElementById('profitGa4Metric').textContent = `${data.ga4} match`;
+      document.getElementById('profitQualityMetric').textContent = `+${gap} pts`;
+      document.getElementById('sourceClicks').textContent = `${data.funnel[0][1]} clicks`;
+      document.getElementById('sourceSessions').textContent = `${data.sessions} sessions`;
+      document.getElementById('sourceLeads').textContent = `${data.funnel[1][1]} leads`;
+      document.getElementById('sourceQualified').textContent = `${data.funnel[2][1]} qualified`;
+      document.getElementById('sourceProfit').textContent = `${data.funnel[5][1]} profit`;
+      document.getElementById('pmaxQualityBar').style.width = `${data.pmax}%`;
+      document.getElementById('searchQualityBar').style.width = `${data.search}%`;
+      document.getElementById('pmaxQualityValue').textContent = `${data.pmax}%`;
+      document.getElementById('searchQualityValue').textContent = `${data.search}%`;
+      document.getElementById('pmaxProfitLead').textContent = data.pmaxProfit;
+      document.getElementById('searchProfitLead').textContent = data.searchProfit;
+      document.querySelectorAll('#profitRanges .filter-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.range) === state.range));
+      document.getElementById('globalRange').value = String(state.range);
+      renderProfitEvidence();
+    }
+    document.querySelectorAll('[data-profit-skill]').forEach(card => card.addEventListener('click', () => { selectedProfitSkill = card.dataset.profitSkill; renderProfitEvidence(); }));
+    document.getElementById('profitEvidenceAction').addEventListener('click', event => { showView(event.currentTarget.dataset.targetView); showToast(selectedProfitSkill === 'quality' ? 'PMax budget evidence opened in Mutation Safety.' : selectedProfitSkill === 'tracking' ? 'Tracking fix opened in Mutation Safety.' : 'Account evidence opened.'); });
+    document.querySelectorAll('#profitRanges .filter-btn').forEach(button => button.addEventListener('click', () => renderFunnel(button.dataset.range)));
+    document.getElementById('globalRange').addEventListener('change', event => { renderFunnel(event.target.value); if (document.getElementById('profit').classList.contains('active')) showToast(`Profit view updated to ${event.target.value} days.`); });
+
+    function hydrateContext() { Object.entries(state.context).forEach(([key,value]) => { const field = document.querySelector(`[name="${key}"]`); if (field) field.value = value; }); updateCompleteness(); }
+    function updateCompleteness() { const fields = [...document.querySelectorAll('#contextForm input, #contextForm textarea')]; const complete = fields.filter(f => f.value.trim()).length; const percent = Math.round((complete / fields.length) * 100); document.getElementById('contextPercent').textContent = percent + '%'; document.getElementById('contextRing').style.setProperty('--p', percent); }
+    document.getElementById('contextForm').addEventListener('input', updateCompleteness);
+    document.getElementById('contextForm').addEventListener('submit', event => { event.preventDefault(); state.context = Object.fromEntries(new FormData(event.currentTarget).entries()); saveState(); document.getElementById('contextSavedAt').textContent = `Saved locally · ${new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`; showToast('Business context saved locally.'); });
+    document.getElementById('resetContext').addEventListener('click', () => { state.context = structuredClone(defaultContext); hydrateContext(); saveState(); showToast('Illustrative context restored.'); });
+
+    function renderLog() { document.getElementById('decisionLog').innerHTML = state.log.map(item => `<div class="log-entry"><strong>${item.title}</strong><span>${item.meta}</span></div>`).join(''); }
+    const briefText = `GOOGLE ADS WEEKLY BRIEF\n\nSpend: $48,720 across five campaigns.\nPotential waste: $8,940 pending review.\nPMax qualified rate: 31%, lowest in the account.\nOne primary conversion needs a tracking fix.\nFour off-brand terms are ready for negative-keyword review.\n\nAll recommendations remain drafts until a human approves them.`;
+    document.getElementById('copyBrief').addEventListener('click', () => copyText(briefText, 'Weekly brief copied.'));
+    document.getElementById('addDecisionNote').addEventListener('click', () => { if (!state.log.some(item => item.title === 'Weekly brief reviewed')) state.log.unshift({ title: 'Weekly brief reviewed', meta: `${new Date().toLocaleDateString()} · Added by human · Four actions remain pending` }); saveState(); renderLog(); showToast('Weekly brief added to the decision log.'); });
+
+    function renderChanges() {
+      const list = document.getElementById('changeList');
+      list.innerHTML = state.changes.map(change => `<article class="change-card ${change.state}"><div class="change-head"><div><h3>${change.title}</h3><p>${change.subtitle}</p></div><span class="tag ${change.state === 'approved' || change.state === 'applied' ? 'good' : change.state === 'rejected' ? 'risk' : 'warn'}">${change.state === 'applied' ? 'APPLIED' : change.state.toUpperCase()}</span></div><div class="change-body"><div class="change-detail"><span>Before → after</span><strong>${change.before}<br>→ ${change.after}</strong></div><div class="change-detail"><span>Evidence</span><strong>${change.evidence}</strong></div><div class="change-detail"><span>Risk + test</span><strong>${change.risk}<br>${change.test}</strong></div><div class="change-detail"><span>Rollback</span><strong>${change.rollback}</strong></div></div><div class="change-actions"><span class="source-note">${change.state === 'applied' ? 'Readback verified · rollback remains available' : 'Dry run only until approved and confirmed'}</span><div class="buttons"><button class="danger-btn" ${change.state === 'applied' ? `data-undo="${change.id}"` : `data-reject="${change.id}"`}>${change.state === 'applied' ? 'Undo simulation' : 'Reject'}</button><button class="primary-btn safe" data-approve="${change.id}" ${change.state === 'applied' ? 'disabled' : ''}>${change.state === 'applied' ? 'Applied ✓' : change.state === 'approved' ? 'Approved ✓' : 'Approve draft'}</button></div></div></article>`).join('');
+      list.querySelectorAll('[data-approve]').forEach(button => button.addEventListener('click', () => setChangeState(button.dataset.approve, 'approved')));
+      list.querySelectorAll('[data-reject]').forEach(button => button.addEventListener('click', () => setChangeState(button.dataset.reject, 'rejected')));
+      list.querySelectorAll('[data-undo]').forEach(button => button.addEventListener('click', () => undoSimulation(button.dataset.undo)));
+      updatePushBar();
+    }
+    function setChangeState(id, next) { const item = state.changes.find(c => c.id === id); item.state = item.state === next ? 'pending' : next; saveState(); renderChanges(); showToast(item.state === 'approved' ? 'Draft approved. Nothing pushed yet.' : item.state === 'rejected' ? 'Draft rejected.' : 'Draft returned to pending.'); }
+    function undoSimulation(id) { const item = state.changes.find(c => c.id === id); item.state = 'pending'; state.log.unshift({ title: `Simulation rolled back: ${item.title}`, meta: `${new Date().toLocaleDateString()} · Rollback verified` }); saveState(); renderChanges(); renderLog(); showToast('Simulation rolled back.'); }
+    function updatePushBar() { const approved = state.changes.filter(c => c.state === 'approved'); const pending = state.changes.filter(c => c.state === 'pending').length; document.getElementById('pendingStat').textContent = pending + approved.length; const btn = document.getElementById('pushApproved'); btn.disabled = approved.length === 0; document.getElementById('pushTitle').textContent = approved.length ? `${approved.length} change${approved.length === 1 ? '' : 's'} approved for push` : 'No changes approved'; document.getElementById('pushSubtitle').textContent = approved.length ? 'A second typed confirmation is still required.' : 'Review a draft before a push becomes available.'; document.getElementById('changeNavState').classList.toggle('ready', approved.length > 0); }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(button.dataset.close)));
+    document.querySelectorAll('.modal-backdrop').forEach(modal => modal.addEventListener('click', event => { if (event.target === modal) closeModal(modal.id); }));
+    document.getElementById('openMcp').addEventListener('click', () => openModal('mcpModal'));
+    document.getElementById('syncMcp').addEventListener('click', event => { event.currentTarget.disabled = true; event.currentTarget.textContent = 'Refreshing data...'; setTimeout(() => { const time = new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); document.getElementById('lastSync').textContent = `Today at ${time}`; event.currentTarget.disabled = false; event.currentTarget.textContent = 'Refresh data'; closeModal('mcpModal'); showToast('MCP refresh complete. 5 campaigns updated.'); }, 1150); });
+    document.getElementById('pushApproved').addEventListener('click', () => { const approved = state.changes.filter(c => c.state === 'approved'); document.getElementById('confirmList').innerHTML = `<strong>${approved.length} approved change${approved.length === 1 ? '' : 's'}:</strong><ul>${approved.map(c => `<li>${c.title}</li>`).join('')}</ul><b>No real Google Ads account will be contacted.</b>`; document.getElementById('confirmText').value = ''; document.getElementById('confirmPush').disabled = true; openModal('pushModal'); document.getElementById('confirmText').focus(); });
+    document.getElementById('confirmText').addEventListener('input', event => document.getElementById('confirmPush').disabled = event.target.value.trim() !== 'APPROVE CHANGES');
+    document.getElementById('confirmPush').addEventListener('click', () => { const applied = state.changes.filter(c => c.state === 'approved'); applied.forEach(c => { c.state = 'applied'; state.log.unshift({ title: c.title, meta: `${new Date().toLocaleDateString()} · Applied after typed human confirmation` }); }); saveState(); renderChanges(); renderLog(); closeModal('pushModal'); showToast(`${applied.length} illustrative change${applied.length === 1 ? '' : 's'} applied.`); });
+
+    async function copyText(value, message) { try { await navigator.clipboard.writeText(value); showToast(message); } catch { const area = document.createElement('textarea'); area.value = value; document.body.append(area); area.select(); document.execCommand('copy'); area.remove(); showToast(message); } }
+    document.getElementById('resetAll').addEventListener('click', () => { state.context = structuredClone(defaultContext); state.changes = structuredClone(baseChanges); state.log = structuredClone(defaultLog); state.selectedTerms.clear(); state.range = 30; saveState(); hydrateContext(); renderSearch(); renderFunnel(30); renderLog(); renderChanges(); resetDiagnosticDisplay(); showView('overview'); replayAll(); showToast('Illustrative workspace restored for a clean take.'); });
+    document.getElementById('filmMode').addEventListener('click', event => { document.body.classList.toggle('film-mode'); event.currentTarget.textContent = document.body.classList.contains('film-mode') ? 'Exit film mode' : 'Film mode'; showToast(document.body.classList.contains('film-mode') ? 'Film mode on.' : 'Film mode off.'); });
+    document.getElementById('runBrief').addEventListener('click', event => { event.currentTarget.disabled = true; event.currentTarget.textContent = 'Reading five layers...'; replayArchitecture(); setTimeout(() => { event.currentTarget.disabled = false; event.currentTarget.textContent = 'Run fresh brief'; showToast('Fresh brief ready. 4 decisions need review.'); }, 1500); });
+
+    hydrateContext(); renderCampaigns(); renderSearch(); renderFunnel(state.range); renderLog(); renderChanges(); resetDiagnosticDisplay(); animateCounters();
   </script>
 </body>
 </html>

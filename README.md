@@ -2,9 +2,9 @@
 
 A five-layer Google Ads decision workspace for Claude Code and Codex.
 
-[Open the public guide](https://vibha-ramprakash.github.io/automate-google-ads/) · [Open the Command Center](https://vibha-ramprakash.github.io/automate-google-ads/app/command-center.html)
+[Open the public guide](https://vibha-ramprakash.github.io/automate-google-ads/guide/) · [Open the Command Center](https://vibha-ramprakash.github.io/automate-google-ads/)
 
-**Commented BUDGET?** Start with the five-minute prompt at the top of the [guide](https://vibha-ramprakash.github.io/automate-google-ads/). The [Meridian setup](https://vibha-ramprakash.github.io/automate-google-ads/meridian/) is there too.
+**Commented BUDGET?** Start with the five-minute prompt at the top of the [guide](https://vibha-ramprakash.github.io/automate-google-ads/guide/). The [Meridian setup](https://vibha-ramprakash.github.io/automate-google-ads/meridian/) is there too.
 
 ## What is included
 
@@ -22,7 +22,7 @@ A five-layer Google Ads decision workspace for Claude Code and Codex.
 1. Clone this repository.
 2. Open the folder in Claude Code or Codex.
 3. Copy `workspace/business-context.md` into your private working file and complete it.
-4. Follow the MCP setup on the [public guide](https://vibha-ramprakash.github.io/automate-google-ads/#setup).
+4. Follow the MCP setup on the [public guide](https://vibha-ramprakash.github.io/automate-google-ads/guide/#setup).
 5. Start with Prompt 1 in [PROMPTS.md](PROMPTS.md).
 
 Codex discovers the bundled skills in `.agents/skills`. Claude Code uses the matching folders in `.claude/skills`.
