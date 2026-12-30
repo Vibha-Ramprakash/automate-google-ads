@@ -96,6 +96,8 @@
     .toast.show { opacity:1; transform:translate(-50%,0); }
     @media(max-width:900px){ .hero,.setup-grid{grid-template-columns:1fr}.layer{grid-template-columns:52px 1fr}.layer .chips,.layer .output{grid-column:2}.skill-grid,.safety-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.nav-links a:not(.button){display:none} }
     @media(max-width:620px){ .wrap{width:min(100% - 20px,1180px)}.hero{padding-top:18px}.hero-main{padding:28px 22px;min-height:0}.hero-side,.panel,.dark{padding:22px}.hero-main h1{font-size:55px}.hero-main .lede{font-size:15px}.layer{padding:15px}.dark h2{font-size:38px}.nav{padding:10px}.button{min-height:44px;padding:0 14px;font-size:11px} }
+    .b12{font-size:12px;line-height:1.5}.quick{margin-top:14px;padding:26px;border-radius:24px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}.quick h2{margin:0 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.04}.quick ol{margin:0 0 18px;padding-left:22px;font-size:16px;line-height:1.7}.prompt-body .copy.big{float:none;display:block;width:100%;min-height:48px;margin:0 0 10px;font-size:14px}pre.big{font-size:14px;line-height:1.6;padding:20px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.two-card{display:block;padding:22px;border-radius:20px;background:var(--paper);border:1px solid var(--line);text-decoration:none;box-shadow:var(--shadow)}.two-card b{display:block;font:500 25px/1.1 Georgia,serif}.two-card span{display:block;margin:10px 0 14px;color:var(--muted);font-size:15px;line-height:1.5}.two-card i{font-style:normal;font-weight:900;font-size:14px;color:var(--berry)}.two-card.dk{background:var(--ink);color:#fff8f0}.two-card.dk span{color:#d5c2c8}.two-card.dk i{color:var(--yellow)}@media(max-width:620px){.two{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -104,6 +106,36 @@
     <div class="nav-links"><a href="#architecture">Architecture</a><a href="#setup">Setup</a><a href="#prompts">Prompts</a><a class="button" href="app/command-center.html">Open Command Center</a></div>
   </nav>
   <main class="wrap" id="top">
+    <section id="budget" style="padding:26px 0 0"><div class="eyebrow b12">Commented BUDGET? Everything is on this page</div>
+      <div class="quick"><h2>Start here: find your wasted money in five minutes.</h2>
+        <ol><li>In Google Ads, open your <b>search terms report</b> and download it.</li><li>Drop the file into Claude.</li><li>Paste this prompt and fill in the two brackets.</li></ol>
+        <div class="prompt-body" style="padding:0"><button class="copy big" type="button">COPY PROMPT</button><pre class="big">This is my search terms report from Google Ads. I sell [what you sell] in [where].
+
+1. Sort every search into three groups: clearly not a buyer, probably a buyer, and not sure.
+2. Add up what each group cost me, and show me the sum.
+3. For the "clearly not a buyer" group, tell me in a few words why, and give me the words to block, ready to copy.
+4. Don't block anything just because it has no sales yet. If it only had a few clicks, put it in "not sure" and tell me what to watch.
+5. Tell me the one thing you'd change first.
+
+Only use the numbers in my file. If something is missing, ask me. Don't change anything in my account, I'll do that myself.</pre></div></div>
+      <div class="two"><a class="two-card" href="#setup"><b>My full Google Ads system</b><span>Connects Claude to your account, so you don’t download files. It looks, you decide. The setup takes a while.</span><i>Open the setup ↓</i></a>
+      <a class="two-card dk" href="meridian/"><b>The Meridian setup</b><span>Google’s free tool that estimates which ad channel really brings sales. You need 2 to 3 years of weekly numbers.</span><i>Open the Meridian setup →</i></a></div></section>
+    <section id="connect" style="padding:14px 0 0"><div class="quick"><div class="eyebrow b12">From the reel · the connector way</div>
+      <h2 style="margin-top:12px">Let Claude read your account for you.</h2>
+        <ol><li><b>Pick a connector.</b> <a href="https://windsor.ai/connect/google_ads-claude/">Windsor</a> is the easier one, with a free plan. <a href="https://composio.dev/toolkits/googleads">Composio</a> is more technical. Neither one sponsors me.</li>
+        <li><b>Block changes first.</b> Both can also change your ads, not only read them. In Claude, open the connector’s settings and block every tool that changes, creates or pauses something.</li>
+        <li><b>Paste this prompt.</b></li></ol>
+        <div class="prompt-body" style="padding:0"><button class="copy big" type="button">COPY PROMPT</button><pre class="big">Look at my Google Ads account for the last 30 full days, using the connector I added.
+
+Only read. Don't change, pause, add or remove anything, even if you think it would help.
+
+1. Show me the searches that cost me money and brought no sales or leads, most expensive first.
+2. Tell me which ones are clearly not buyers and which ones you're not sure about, and why.
+3. Add up what the clearly wrong ones cost me, and show me the sum.
+4. Give me the words to block, ready to copy. I'll add them myself.
+
+Only use numbers from my account. If something is missing, say so.</pre></div>
+        <p style="margin:18px 0 0;color:var(--muted);font-size:15px;line-height:1.55"><b style="color:var(--ink)">The /ads skill in the reel</b> is Claude Ads, free and open source, made by AgriciDaniel. <a href="https://github.com/AgriciDaniel/claude-ads">Get it here</a>. It’s now called Paid Ads, so the command can look a little different from the reel.</p></div></section>
     <div class="hero">
       <article class="hero-main">
         <div class="eyebrow">The full guide · free repository</div>

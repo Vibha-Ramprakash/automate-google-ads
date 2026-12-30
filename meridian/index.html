@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Meridian setup · find out which ad really brings the sales</title><meta name="description" content="A plain-words setup for Google Meridian, the free tool that estimates which ad channel really brings in sales. One prompt to copy."><style>
+    :root { --cream:#f3ebe0; --paper:#fffaf3; --paper2:#f8f0e7; --ink:#28181e; --muted:#765f67; --berry:#963c5a; --berry2:#5a2437; --rose:#f2dce3; --sage:#dce9dd; --green:#315d44; --yellow:#f2ce73; --line:#dccfc8; --shadow:0 18px 45px rgba(48,30,35,.10); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Avenir, "DM Sans", Arial, sans-serif; }
+    a { color:inherit; }
+    button { font:inherit; }
+    .nav { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:18px; padding:14px max(20px, calc((100vw - 1180px)/2)); background:rgba(243,235,224,.93); backdrop-filter:blur(15px); border-bottom:1px solid rgba(119,83,94,.16); }
+    .brand { font-family:Menlo, monospace; font-size:11px; font-weight:900; letter-spacing:.12em; color:var(--berry); text-transform:uppercase; text-decoration:none; }
+    .nav-links { display:flex; gap:18px; align-items:center; color:var(--muted); font-size:12px; font-weight:800; }
+    .nav-links a { text-decoration:none; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 20px; border-radius:14px; border:1px solid var(--berry); background:var(--berry); color:#fff; font-weight:900; text-decoration:none; cursor:pointer; }
+    .button.secondary { background:transparent; color:var(--berry2); border-color:#b995a2; }
+    .button.yellow { background:var(--yellow); border-color:var(--yellow); color:var(--ink); }
+    .wrap { width:min(1180px, calc(100% - 32px)); margin:0 auto; }
+    .hero { display:grid; grid-template-columns:1.12fr .88fr; gap:16px; padding:52px 0 18px; }
+    .hero-main, .hero-side, .panel { border:1px solid var(--line); border-radius:27px; background:var(--paper); box-shadow:var(--shadow); }
+    .hero-main { position:relative; overflow:hidden; min-height:515px; padding:48px; }
+    .hero-main::after { content:""; position:absolute; width:330px; height:330px; right:-130px; top:-120px; border:55px solid rgba(150,60,90,.06); border-radius:50%; }
+    .eyebrow { position:relative; z-index:1; color:var(--berry); font:900 11px/1 Menlo, monospace; letter-spacing:.14em; text-transform:uppercase; }
+    h1,h2,h3 { font-family:Georgia, "Times New Roman", serif; font-weight:500; }
+    h1 { position:relative; z-index:1; max-width:720px; margin:22px 0 18px; font-size:clamp(54px, 7vw, 92px); line-height:.91; letter-spacing:-.045em; }
+    h1 span { color:var(--berry); }
+    .lede { position:relative; z-index:1; max-width:690px; color:var(--muted); font-size:18px; line-height:1.55; }
+    .hero-actions { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .receipt { position:relative; z-index:1; margin-top:28px; padding:13px 15px; border-radius:13px; background:var(--paper2); color:var(--muted); font:800 10px/1.5 Menlo, monospace; }
+    .hero-side { display:flex; flex-direction:column; justify-content:space-between; padding:32px; background:var(--ink); color:#fff8f0; }
+    .hero-side .eyebrow { color:#dda6b7; }
+    .hero-side h2 { margin:22px 0 10px; font-size:38px; line-height:1.05; }
+    .hero-side p { color:#d5c2c8; line-height:1.55; }
+    .stat-stack { display:grid; gap:10px; margin-top:28px; }
+    .stat { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:17px; border:1px solid #5a3845; border-radius:15px; background:#321f27; }
+    .stat strong { color:var(--yellow); font:900 28px/1 Menlo, monospace; }
+    .stat span { color:#dbcbd0; font-size:11px; font-weight:800; text-align:right; }
+    section { padding:54px 0 6px; scroll-margin-top:82px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:20px; }
+    .section-head h2 { max-width:780px; margin:12px 0 0; font-size:clamp(38px, 5vw, 62px); line-height:.98; letter-spacing:-.035em; }
+    .section-head p { max-width:510px; margin:0; color:var(--muted); line-height:1.55; }
+    .layers { display:grid; gap:10px; }
+    .layer { display:grid; grid-template-columns:64px 1.1fr 1.5fr .9fr; gap:16px; align-items:center; padding:18px 20px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+    .layer-num { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:var(--rose); color:var(--berry); font:900 13px/1 Menlo, monospace; }
+    .layer strong { display:block; font-size:15px; }
+    .layer small { display:block; margin-top:5px; color:var(--muted); line-height:1.35; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .chip { padding:7px 9px; border:1px solid #d8bdc6; border-radius:999px; background:#f5e6eb; color:#723348; font:800 8px/1.2 Menlo, monospace; }
+    .output { color:var(--green); font:800 10px/1.4 Menlo, monospace; }
+    .safety-wrap { margin-top:10px; padding:18px 20px; border-radius:18px; background:var(--ink); color:#fff; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .safety-wrap span { color:#d9c6cc; font-size:12px; }
+    .safety-wrap strong { color:var(--yellow); }
+    .setup-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:14px; }
+    .panel { padding:27px; }
+    .panel h3 { margin:0 0 9px; font-size:30px; }
+    .panel p { color:var(--muted); line-height:1.55; }
+    .checklist { display:grid; gap:9px; margin-top:20px; }
+    .check { display:grid; grid-template-columns:31px 1fr; gap:11px; align-items:start; padding:12px; border-radius:13px; background:var(--paper2); }
+    .check b { width:29px; height:29px; display:grid; place-items:center; border-radius:9px; background:var(--berry2); color:#fff; font:900 9px/1 Menlo, monospace; }
+    .check strong { display:block; font-size:12px; }
+    .check span { display:block; margin-top:4px; color:var(--muted); font-size:10px; line-height:1.4; }
+    .tabs { display:flex; gap:7px; margin:16px 0 12px; }
+    .tab { border:1px solid var(--line); border-radius:999px; background:var(--paper2); padding:9px 13px; color:var(--muted); font-size:10px; font-weight:900; cursor:pointer; }
+    .tab.active { background:var(--berry); border-color:var(--berry); color:#fff; }
+    .client-block { display:none; }
+    .client-block.active { display:block; }
+    pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:14px; background:#211319; color:#f8eee7; padding:17px; font:10px/1.55 Menlo, monospace; }
+    .note { margin-top:13px; padding:13px; border:1px solid #dfc886; border-radius:13px; background:#faedc7; color:#6c5320; font-size:10px; line-height:1.5; }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .skill-card { padding:18px; border:1px solid var(--line); border-radius:17px; background:var(--paper); }
+    .skill-card .step { display:inline-flex; padding:6px 8px; border-radius:8px; background:var(--berry2); color:#fff; font:900 8px/1 Menlo, monospace; }
+    .skill-card h3 { margin:14px 0 8px; font-size:22px; }
+    .skill-card p { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+    .skill-card ul { margin:13px 0 0; padding-left:17px; color:var(--muted); font-size:10px; line-height:1.55; }
+    .prompt-list { display:grid; gap:12px; }
+    details.prompt { border:1px solid var(--line); border-radius:18px; background:var(--paper); overflow:hidden; }
+    details.prompt[open] { box-shadow:var(--shadow); }
+    details.prompt summary { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:19px 21px; cursor:pointer; list-style:none; font-weight:900; }
+    details.prompt summary::-webkit-details-marker { display:none; }
+    details.prompt summary span { color:var(--berry); font:900 9px/1 Menlo, monospace; }
+    .prompt-body { padding:0 20px 20px; }
+    .prompt-body .copy { float:right; margin:0 0 8px 8px; border:0; border-radius:9px; background:var(--yellow); color:var(--ink); padding:8px 11px; font-size:9px; font-weight:900; cursor:pointer; }
+    .dark { margin-top:54px; padding:42px; border-radius:28px; background:var(--ink); color:#fff8f0; }
+    .dark h2 { margin:13px 0 13px; max-width:820px; font-size:52px; line-height:.98; }
+    .dark p { color:#d7c4ca; max-width:830px; line-height:1.6; }
+    .safety-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:24px; }
+    .safety-card { padding:17px; border:1px solid #573744; border-radius:15px; background:#321f27; }
+    .safety-card strong { color:var(--yellow); }
+    .safety-card span { display:block; margin-top:8px; color:#d7c5ca; font-size:10px; line-height:1.5; }
+    footer { padding:40px 0 60px; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .toast { position:fixed; left:50%; bottom:22px; z-index:50; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 16px; border-radius:12px; background:var(--ink); color:#fff; font-size:11px; font-weight:800; transition:.2s ease; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:900px){ .hero,.setup-grid{grid-template-columns:1fr}.layer{grid-template-columns:52px 1fr}.layer .chips,.layer .output{grid-column:2}.skill-grid,.safety-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:14px}.nav-links a:not(.button){display:none} }
+    @media(max-width:620px){ .wrap{width:min(100% - 20px,1180px)}.hero{padding-top:18px}.hero-main{padding:28px 22px;min-height:0}.hero-side,.panel,.dark{padding:22px}.hero-main h1{font-size:55px}.hero-main .lede{font-size:15px}.layer{padding:15px}.dark h2{font-size:38px}.nav{padding:10px}.button{min-height:44px;padding:0 14px;font-size:11px} }
+  
+body{padding-bottom:60px} .hero{grid-template-columns:1fr!important;padding-top:20px} .hero-main{min-height:0!important;padding:30px 28px!important} h1{font-size:62px!important} .setup-grid{grid-template-columns:1fr!important} .section-head{display:block!important} .section-head p{margin-top:12px!important}
+.check strong{font-size:15px!important} .check span{font-size:12.500px!important} .check b{font-size:11px!important}
+.code{position:relative;background:var(--ink);color:#fff4ee;border-radius:18px;padding:56px 24px 24px;font:600 14px/1.62 Menlo,monospace;white-space:pre-wrap;margin-top:16px} .copy{position:absolute;right:14px;top:14px;background:var(--yellow);color:var(--ink);border-radius:10px;padding:9px 13px;font:900 10px/1 Menlo,monospace;letter-spacing:.06em}
+.tb{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);margin-top:16px} .tb div{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;padding:16px 18px;border-top:1px solid var(--line);font-size:14px} .tb div:first-child{border-top:0} .tb span{color:var(--muted)}
+.wrap{width:calc(100% - 20px)!important} .logo{mix-blend-mode:multiply;height:34px;display:block;margin:0 0 20px}
+button.copy{border:0;cursor:pointer;min-height:44px;padding:0 16px;font-size:12px}.code{padding-top:72px}.receipt{font-size:12px!important}.eyebrow{font-size:12px!important;line-height:1.5!important}.tb a{color:var(--berry)}.check strong{font-size:17px!important}.check span,.tb div{font-size:15px!important}.code{font-size:15px}
+@media(max-width:620px){h1{font-size:46px!important}.tb div{grid-template-columns:1fr;gap:4px}.nav .brand{font-size:11px}}
+</style></head><body>
+<header class="nav"><a class="brand" href="../">← Google Ads system</a><a class="button" href="#prompt">Copy the prompt</a></header>
+<main class="wrap"><section class="hero"><div class="hero-main"><img class="logo" src="meridian-logo.png" alt="Google Meridian"><div class="eyebrow">The Meridian setup · free tool from Google</div><h1>Find out which ad really <span>brings the sales.</span></h1><p class="lede">You give Google’s Meridian everything you spend, week by week. It estimates which channel really brings in sales, and where the same budget could do more.</p><div class="receipt">FREE AND OPEN SOURCE · NEEDS 2 TO 3 YEARS OF WEEKLY NUMBERS · IT ESTIMATES, IT DOESN’T PROVE</div></div></section>
+<section id="setup"><div class="section-head"><div><div class="eyebrow">Setup</div><h2>Six steps, in this order.</h2></div></div><div class="panel"><div class="checklist"><div class="check"><b>01</b><div><strong>Check your data first</strong><span>Weekly numbers for 3 years if you only have totals. 2 years can do if you can split them by region.</span></div></div><div class="check"><b>02</b><div><strong>Open Claude Code</strong><span>In a new, empty folder. Put your sheet in it.</span></div></div><div class="check"><b>03</b><div><strong>Paste the prompt below</strong><span>It checks your data before it installs anything.</span></div></div><div class="check"><b>04</b><div><strong>Add Google's Meridian skills</strong><span>Five skills from Google’s own page. The prompt asks Claude to add them for you.</span></div></div><div class="check"><b>05</b><div><strong>Say yes at every checkpoint</strong><span>It stops and asks you in plain words.</span></div></div><div class="check"><b>06</b><div><strong>Read the range, not only the number</strong><span>Meridian shows how sure or unsure each result is. A wide range means: don’t move money on it yet.</span></div></div></div></div></section>
+<section id="prompt"><div class="section-head"><div><div class="eyebrow">Copy and paste</div><h2>The prompt for Claude Code.</h2></div></div><div class="code"><button class="copy" type="button">COPY PROMPT</button><span id="p">I want to find out which of my ad channels really brings in sales, using Google's free Meridian: https://github.com/google/meridian
+
+1. Before you install anything, look at what I have and tell me honestly if it's enough data. If it isn't, tell me what to start collecting today and stop there.
+2. If it is enough, install Google's own Meridian skills from that page and follow them.
+3. Stop and ask me at every checkpoint, in plain words.
+4. At the end, show me how sure or unsure each number is, not only the number.
+
+Don't make up any numbers, and don't change any of my ads.</span></div></section>
+<section id="data"><div class="section-head"><div><div class="eyebrow">What it needs</div><h2>One sheet, one row per week.</h2></div></div><div class="tb"><div><b>Week</b><span>2024-01-01, 2024-01-08 …</span></div><div><b>What you spent, per channel</b><span>Google Ads, Instagram, YouTube, email</span></div><div><b>What you sold that week</b><span>Sales or orders</span></div><div><b>Anything unusual</b><span>A big sale, a price change, a competitor launch</span></div><div><b>Region, if you have it</b><span>One row per week per region. This makes the answer stronger</span></div></div></section>
+<section id="skills"><div class="section-head"><div><div class="eyebrow">Google’s own skills</div><h2>The five skills it uses.</h2></div></div><div class="tb"><div><b>Documentation Consultant</b><span>Answers your questions from Google’s docs</span></div><div><b>Model Building</b><span>Loads your numbers and builds the model with you</span></div><div><b>Result Visualization</b><span>Draws the results</span></div><div><b>Budget Optimization</b><span>Looks for a better split of the same budget</span></div><div><b>Scenario Planner</b><span>Tests what-ifs</span></div></div></section>
+<section id="honest"><div class="hero-side" style="border-radius:27px"><div class="eyebrow">Before you start</div><h2>Too little data? Start with my Google Ads system.</h2><p>With only two years of totals and many channels, Meridian can’t tell much. I haven’t run Meridian on my own ads yet, so check every step on Google’s page. It’s also heavy work for a laptop: Google recommends a computer with a graphics card.</p><p style="margin-top:22px"><a class="button yellow" href="../">Open the Google Ads system</a></p></div></section>
+<section><div class="tb"><div><b>Google’s repo</b><span><a href="https://github.com/google/meridian">github.com/google/meridian</a></span></div><div><b>Google’s skills</b><span><a href="https://developers.google.com/meridian/docs/user-guide/agent-skills">Google’s page on the skills</a></span></div><div><b>How much data</b><span><a href="https://developers.google.com/meridian/docs/pre-modeling/amount-data-needed">Google’s page on data</a></span></div></div></section></main><footer class="wrap"><span>Built for @vibha.in.progress · Not made by or linked to Google</span></footer>
+<script>const b=document.querySelector('.copy');b.onclick=async()=>{const v=document.getElementById('p').textContent.trim();try{await navigator.clipboard.writeText(v)}catch{const a=document.createElement('textarea');a.value=v;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='COPIED ✓';setTimeout(()=>b.textContent='COPY PROMPT',1800)}</script></body></html>

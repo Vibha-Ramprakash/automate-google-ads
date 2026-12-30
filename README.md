@@ -4,6 +4,8 @@ A five-layer Google Ads decision workspace for Claude Code and Codex.
 
 [Open the public guide](https://vibha-ramprakash.github.io/automate-google-ads/) · [Open the Command Center](https://vibha-ramprakash.github.io/automate-google-ads/app/command-center.html)
 
+**Commented BUDGET?** Start with the five-minute prompt at the top of the [guide](https://vibha-ramprakash.github.io/automate-google-ads/). The [Meridian setup](https://vibha-ramprakash.github.io/automate-google-ads/meridian/) is there too.
+
 ## What is included
 
 - A complete five-layer architecture
